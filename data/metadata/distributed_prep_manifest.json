@@ -1,0 +1,1523 @@
+{
+  "generated_at_utc": "2026-12-09T20:53:07.409152+00:00",
+  "consumption_schema_file": "data\\metadata\\consumption_schema.json",
+  "tariffs_schema_file": "data\\metadata\\tariffs_schema.json",
+  "tariffs_clean_file": "data\\processed\\tariffs_2013_clean.csv",
+  "sample_standardized_file": "data\\processed\\consumption_sample_standardized.csv",
+  "partition_count": 168,
+  "partitions_ready_count": 168,
+  "partitions": [
+    {
+      "file_name": "LCL-June2015v2_0.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50755532,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_1.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50736845,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_10.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50901009,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_100.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50869633,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_101.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50866022,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_102.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50878056,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_103.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50914005,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_104.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50856066,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_105.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50922092,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_106.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50882467,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_107.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50874549,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_108.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50919802,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_109.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50885735,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_11.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50900958,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_110.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50826297,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_111.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50826346,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_112.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50769737,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_113.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50891402,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_114.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50793521,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_115.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50897099,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_116.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50942763,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_117.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50836989,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_118.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50904583,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_119.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50835329,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_12.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50812014,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_120.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50775113,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_121.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50860162,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_122.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50895017,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_123.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50900930,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_124.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50907315,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_125.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50836483,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_126.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50897580,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_127.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50801872,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_128.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50934985,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_129.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50922904,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_13.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50930108,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_130.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50962578,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_131.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50874068,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_132.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50895237,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_133.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50888272,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_134.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50875206,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_135.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50901897,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_136.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50817644,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_137.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50884241,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_138.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50881173,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_139.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50816606,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_14.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50884549,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_140.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50888697,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_141.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50863171,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_142.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50893160,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_143.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50869381,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_144.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50897911,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_145.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50851765,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_146.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50724016,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_147.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50887350,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_148.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50841200,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_149.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50806477,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_15.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50893164,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_150.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50894128,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_151.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50863015,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_152.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50868496,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_153.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50771311,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_154.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50907971,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_155.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50898078,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_156.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50909920,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_157.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50900515,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_158.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50883555,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_159.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50902055,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_16.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50925106,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_160.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50917490,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_161.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50912484,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_162.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50823294,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_163.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50897957,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_164.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50798090,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_165.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50903117,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_166.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50910939,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_167.csv",
+      "row_count": 932474,
+      "file_size_bytes": 47441437,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_17.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50817969,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_18.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50871026,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_19.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50867119,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_2.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50880880,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_20.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50888818,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_21.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50867991,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_22.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50842196,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_23.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50902847,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_24.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50867811,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_25.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50896495,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_26.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50896352,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_27.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50861182,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_28.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50856855,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_29.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50836540,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_3.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50920497,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_30.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50876324,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_31.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50920568,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_32.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50898824,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_33.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50859002,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_34.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50634562,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_35.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50815761,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_36.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50895764,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_37.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50838942,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_38.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50894361,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_39.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50884989,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_4.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50849847,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_40.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50914194,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_41.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50866256,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_42.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50875375,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_43.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50915734,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_44.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50953897,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_45.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50891197,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_46.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50893114,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_47.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50883810,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_48.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50894252,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_49.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50908694,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_5.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50736760,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_50.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50921801,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_51.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50825852,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_52.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50798473,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_53.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50807801,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_54.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50902631,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_55.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50867009,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_56.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50854853,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_57.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50866045,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_58.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50900600,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_59.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50824997,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_6.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50905358,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_60.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50893848,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_61.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50856595,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_62.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50891548,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_63.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50811924,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_64.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50740790,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_65.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50894800,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_66.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50885963,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_67.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50862466,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_68.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50861885,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_69.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50890228,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_7.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50873085,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_70.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50733216,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_71.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50848207,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_72.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50897513,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_73.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50866221,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_74.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50841974,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_75.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50889822,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_76.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50890387,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_77.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50888362,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_78.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50901844,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_79.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50901887,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_8.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50856226,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_80.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50858603,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_81.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50913682,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_82.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50910400,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_83.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50889132,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_84.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50860776,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_85.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50917212,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_86.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50807075,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_87.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50895508,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_88.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50931020,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_89.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50874421,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_9.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50860642,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_90.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50914846,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_91.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50899311,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_92.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50891493,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_93.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50924525,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_94.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50761193,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_95.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50871293,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_96.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50901416,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_97.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50913466,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_98.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50913652,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    },
+    {
+      "file_name": "LCL-June2015v2_99.csv",
+      "row_count": 1000000,
+      "file_size_bytes": 50897698,
+      "schema_valid": true,
+      "needs_deduplication": true,
+      "has_missing_kwh": true,
+      "ready_for_distributed_ingestion": true
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "dataset_name": "low_carbon_london_consumption",
+  "source_format": "csv_partitioned_168_files",
+  "encoding": "utf-8",
+  "has_header_per_file": true,
+  "raw_columns": [
+    "LCLid",
+    "stdorToU",
+    "DateTime",
+    "KWH/hh (per half hour) "
+  ],
+  "standardized_columns": [
+    {
+      "raw_name": "LCLid",
+      "name": "lcl_id",
+      "spark_type": "string",
+      "nullable": false,
+      "preprocessing": "trim whitespace; validate ^MAC\\d+$"
+    },
+    {
+      "raw_name": "stdorToU",
+      "name": "tariff_type",
+      "spark_type": "string",
+      "nullable": false,
+      "allowed_values": [
+        "Std",
+        "ToU"
+      ],
+      "preprocessing": "trim whitespace"
+    },
+    {
+      "raw_name": "DateTime",
+      "name": "measured_at",
+      "spark_type": "timestamp",
+      "nullable": false,
+      "source_format": "yyyy-MM-dd HH:mm:ss.SSSSSSS",
+      "preprocessing": "trim whitespace; parse timestamp; reject unparseable into quarantine"
+    },
+    {
+      "raw_name": "KWH/hh (per half hour) ",
+      "name": "kwh_hh",
+      "spark_type": "double",
+      "nullable": true,
+      "null_tokens": [
+        "Null",
+        "NULL",
+        "null",
+        ""
+      ],
+      "preprocessing": "rename trailing-space column; trim leading/trailing spaces; cast to double"
+    }
+  ],
+  "absent_optional_report_columns": [
+    "Acorn",
+    "Acorn_grouped"
+  ],
+  "quality_and_deduplication_rules": {
+    "preserve_raw_files": true,
+    "zero_consumption_policy": "retain_as_valid_measurement",
+    "missing_kwh_policy": "flag_and_exclude_from_numeric_aggregations",
+    "negative_kwh_policy": "quarantine_as_invalid",
+    "high_outlier_threshold_kwh": 20.0,
+    "high_outlier_policy": "flag_for_downstream_anomaly_review_do_not_drop_silently",
+    "deduplication_key": [
+      "lcl_id",
+      "measured_at"
+    ],
+    "deduplication_rule": "drop_exact_duplicates_then_resolve_key_conflicts",
+    "recommended_partitioning": [
+      "year(measured_at)",
+      "month(measured_at)"
+    ]
+  }
+}

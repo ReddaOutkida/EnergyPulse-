@@ -1,0 +1,13 @@
+{
+  "extracted_at_utc": "2026-12-09T20:25:18.744205+00:00",
+  "zip_path": "dataset\\Partitioned LCL Data.zip",
+  "zip_size_bytes": 795722689,
+  "zip_csv_entries": 168,
+  "extracted_csv_count": 168,
+  "missing_csv_files": [],
+  "unreadable_csv_files": [],
+  "total_extracted_bytes": 8542826421,
+  "tariffs_source_path": "dataset\\Tariffs.xlsx",
+  "tariffs_raw_path": "data\\raw\\tariffs\\Tariffs.xlsx",
+  "tariffs_verified": true
+}

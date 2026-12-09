@@ -1,0 +1,344 @@
+{
+  "inspected_file_count": 168,
+  "total_csv_files_on_disk": 168,
+  "is_full_dataset_scan": true,
+  "elapsed_seconds": 752.8,
+  "total_size_bytes": 8542826421,
+  "total_size_human": "7.96 GB",
+  "header_verification": {
+    "file_count": 168,
+    "distinct_header_count": 1,
+    "header_file_counts": {
+      "LCLid,stdorToU,DateTime,KWH/hh (per half hour) ": 168
+    },
+    "parsed_columns": {
+      "LCLid,stdorToU,DateTime,KWH/hh (per half hour) ": [
+        "LCLid",
+        "stdorToU",
+        "DateTime",
+        "KWH/hh (per half hour) "
+      ]
+    },
+    "expected_columns": [
+      "LCLid",
+      "stdorToU",
+      "DateTime",
+      "KWH/hh (per half hour) "
+    ],
+    "all_headers_identical": true,
+    "all_headers_match_expected": true
+  },
+  "sample_records": {
+    "first_file_name": "LCL-June2015v2_0.csv",
+    "first_file_dtypes_raw": {
+      "LCLid": "str",
+      "stdorToU": "str",
+      "DateTime": "str",
+      "KWH/hh (per half hour) ": "float64"
+    },
+    "first_file_head": [
+      {
+        "LCLid": "MAC000002",
+        "stdorToU": "Std",
+        "DateTime": "2012-10-12 00:30:00.0000000",
+        "KWH/hh (per half hour) ": " 0 "
+      },
+      {
+        "LCLid": "MAC000002",
+        "stdorToU": "Std",
+        "DateTime": "2012-10-12 01:00:00.0000000",
+        "KWH/hh (per half hour) ": " 0 "
+      },
+      {
+        "LCLid": "MAC000002",
+        "stdorToU": "Std",
+        "DateTime": "2012-10-12 01:30:00.0000000",
+        "KWH/hh (per half hour) ": " 0 "
+      },
+      {
+        "LCLid": "MAC000002",
+        "stdorToU": "Std",
+        "DateTime": "2012-10-12 02:00:00.0000000",
+        "KWH/hh (per half hour) ": " 0 "
+      },
+      {
+        "LCLid": "MAC000002",
+        "stdorToU": "Std",
+        "DateTime": "2012-10-12 02:30:00.0000000",
+        "KWH/hh (per half hour) ": " 0 "
+      }
+    ],
+    "multi_file_samples": [
+      {
+        "file_name": "LCL-June2015v2_0.csv",
+        "columns": [
+          "LCLid",
+          "stdorToU",
+          "DateTime",
+          "KWH/hh (per half hour) "
+        ],
+        "rows": [
+          {
+            "LCLid": "MAC000002",
+            "stdorToU": "Std",
+            "DateTime": "2012-10-12 00:30:00.0000000",
+            "KWH/hh (per half hour) ": " 0 "
+          },
+          {
+            "LCLid": "MAC000002",
+            "stdorToU": "Std",
+            "DateTime": "2012-10-12 01:00:00.0000000",
+            "KWH/hh (per half hour) ": " 0 "
+          },
+          {
+            "LCLid": "MAC000002",
+            "stdorToU": "Std",
+            "DateTime": "2012-10-12 01:30:00.0000000",
+            "KWH/hh (per half hour) ": " 0 "
+          },
+          {
+            "LCLid": "MAC000002",
+            "stdorToU": "Std",
+            "DateTime": "2012-10-12 02:00:00.0000000",
+            "KWH/hh (per half hour) ": " 0 "
+          },
+          {
+            "LCLid": "MAC000002",
+            "stdorToU": "Std",
+            "DateTime": "2012-10-12 02:30:00.0000000",
+            "KWH/hh (per half hour) ": " 0 "
+          }
+        ]
+      },
+      {
+        "file_name": "LCL-June2015v2_136.csv",
+        "columns": [
+          "LCLid",
+          "stdorToU",
+          "DateTime",
+          "KWH/hh (per half hour) "
+        ],
+        "rows": [
+          {
+            "LCLid": "MAC000298",
+            "stdorToU": "ToU",
+            "DateTime": "2014-01-31 10:00:00.0000000",
+            "KWH/hh (per half hour) ": " 0.179 "
+          },
+          {
+            "LCLid": "MAC000298",
+            "stdorToU": "ToU",
+            "DateTime": "2014-01-31 10:30:00.0000000",
+            "KWH/hh (per half hour) ": " 0.124 "
+          },
+          {
+            "LCLid": "MAC000298",
+            "stdorToU": "ToU",
+            "DateTime": "2014-01-31 11:00:00.0000000",
+            "KWH/hh (per half hour) ": " 0.2 "
+          },
+          {
+            "LCLid": "MAC000298",
+            "stdorToU": "ToU",
+            "DateTime": "2014-01-31 11:30:00.0000000",
+            "KWH/hh (per half hour) ": " 0.211 "
+          },
+          {
+            "LCLid": "MAC000298",
+            "stdorToU": "ToU",
+            "DateTime": "2014-01-31 12:00:00.0000000",
+            "KWH/hh (per half hour) ": " 0.146 "
+          }
+        ]
+      },
+      {
+        "file_name": "LCL-June2015v2_23.csv",
+        "columns": [
+          "LCLid",
+          "stdorToU",
+          "DateTime",
+          "KWH/hh (per half hour) "
+        ],
+        "rows": [
+          {
+            "LCLid": "MAC000840",
+            "stdorToU": "Std",
+            "DateTime": "2012-10-19 17:30:00.0000000",
+            "KWH/hh (per half hour) ": " 0.379 "
+          },
+          {
+            "LCLid": "MAC000840",
+            "stdorToU": "Std",
+            "DateTime": "2012-10-19 18:00:00.0000000",
+            "KWH/hh (per half hour) ": " 0.22 "
+          },
+          {
+            "LCLid": "MAC000840",
+            "stdorToU": "Std",
+            "DateTime": "2012-10-19 18:30:00.0000000",
+            "KWH/hh (per half hour) ": " 0.188 "
+          },
+          {
+            "LCLid": "MAC000840",
+            "stdorToU": "Std",
+            "DateTime": "2012-10-19 19:00:00.0000000",
+            "KWH/hh (per half hour) ": " 0.176 "
+          },
+          {
+            "LCLid": "MAC000840",
+            "stdorToU": "Std",
+            "DateTime": "2012-10-19 19:30:00.0000000",
+            "KWH/hh (per half hour) ": " 1.115 "
+          }
+        ]
+      },
+      {
+        "file_name": "LCL-June2015v2_61.csv",
+        "columns": [
+          "LCLid",
+          "stdorToU",
+          "DateTime",
+          "KWH/hh (per half hour) "
+        ],
+        "rows": [
+          {
+            "LCLid": "MAC002450",
+            "stdorToU": "Std",
+            "DateTime": "2014-01-11 13:30:00.0000000",
+            "KWH/hh (per half hour) ": " 0.017 "
+          },
+          {
+            "LCLid": "MAC002450",
+            "stdorToU": "Std",
+            "DateTime": "2014-01-11 14:00:00.0000000",
+            "KWH/hh (per half hour) ": " 0.033 "
+          },
+          {
+            "LCLid": "MAC002450",
+            "stdorToU": "Std",
+            "DateTime": "2014-01-11 14:30:00.0000000",
+            "KWH/hh (per half hour) ": " 0.039 "
+          },
+          {
+            "LCLid": "MAC002450",
+            "stdorToU": "Std",
+            "DateTime": "2014-01-11 15:00:00.0000000",
+            "KWH/hh (per half hour) ": " 0.042 "
+          },
+          {
+            "LCLid": "MAC002450",
+            "stdorToU": "Std",
+            "DateTime": "2014-01-11 15:30:00.0000000",
+            "KWH/hh (per half hour) ": " 0.055 "
+          }
+        ]
+      },
+      {
+        "file_name": "LCL-June2015v2_99.csv",
+        "columns": [
+          "LCLid",
+          "stdorToU",
+          "DateTime",
+          "KWH/hh (per half hour) "
+        ],
+        "rows": [
+          {
+            "LCLid": "MAC004221",
+            "stdorToU": "Std",
+            "DateTime": "2013-08-06 07:00:00.0000000",
+            "KWH/hh (per half hour) ": " 0.046 "
+          },
+          {
+            "LCLid": "MAC004221",
+            "stdorToU": "Std",
+            "DateTime": "2013-08-06 07:30:00.0000000",
+            "KWH/hh (per half hour) ": " 0.04 "
+          },
+          {
+            "LCLid": "MAC004221",
+            "stdorToU": "Std",
+            "DateTime": "2013-08-06 08:00:00.0000000",
+            "KWH/hh (per half hour) ": " 0.016 "
+          },
+          {
+            "LCLid": "MAC004221",
+            "stdorToU": "Std",
+            "DateTime": "2013-08-06 08:30:00.0000000",
+            "KWH/hh (per half hour) ": " 0.018 "
+          },
+          {
+            "LCLid": "MAC004221",
+            "stdorToU": "Std",
+            "DateTime": "2013-08-06 09:00:00.0000000",
+            "KWH/hh (per half hour) ": " 0.016 "
+          }
+        ]
+      }
+    ]
+  },
+  "total_data_rows": 167932474,
+  "internal_repeated_header_rows": 0,
+  "rows_per_file_stats": {
+    "min": 932474,
+    "max": 1000000,
+    "mean": 999598.06
+  },
+  "date_range": {
+    "min_datetime": "2011-11-23T09:00:00",
+    "max_datetime": "2014-02-28T00:00:00"
+  },
+  "distinct_meter_count": 5566,
+  "cross_file_shared_meter_count": 167,
+  "cross_file_shared_meters_sample": [
+    "MAC000036",
+    "MAC000069",
+    "MAC000100",
+    "MAC000131",
+    "MAC000146",
+    "MAC000166",
+    "MAC000200",
+    "MAC000228",
+    "MAC000256",
+    "MAC000295",
+    "MAC000298",
+    "MAC000326",
+    "MAC000363",
+    "MAC000399",
+    "MAC000436",
+    "MAC000470",
+    "MAC000479",
+    "MAC000515",
+    "MAC000554",
+    "MAC000592"
+  ],
+  "tariff_type_distribution": {
+    "Std": {
+      "rows": 134148703,
+      "percentage": 79.8825
+    },
+    "ToU": {
+      "rows": 33783771,
+      "percentage": 20.1175
+    }
+  },
+  "numeric_statistics_kwh": {
+    "valid_count": 167926914,
+    "total_kwh_sum": 35560708.6704,
+    "mean": 0.211763,
+    "std": 0.297259,
+    "min": 0.0,
+    "max": 10.7609997,
+    "sampled_quantiles_stride_100": {
+      "q25": 0.058,
+      "q50_median": 0.117,
+      "q75": 0.239,
+      "q95": 0.7468,
+      "q99": 1.49
+    },
+    "sampled_quantile_points": 1679325,
+    "zero_consumption_count": 2002920,
+    "zero_consumption_pct": 1.1927,
+    "negative_count": 0,
+    "high_outlier_gt_20_kwh_count": 0
+  }
+}

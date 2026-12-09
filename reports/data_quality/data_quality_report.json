@@ -1,0 +1,309 @@
+{
+  "files_evaluated": 168,
+  "total_records_evaluated": 167932474,
+  "type_validation": {
+    "LCLid": {
+      "raw_type": "string",
+      "target_type": "string",
+      "pattern_rule": "^MAC\\d+$",
+      "missing_count": 0,
+      "invalid_pattern_count": 0
+    },
+    "stdorToU": {
+      "raw_type": "string",
+      "target_type": "categorical_string",
+      "allowed_values": [
+        "Std",
+        "ToU"
+      ],
+      "missing_count": 0,
+      "unexpected_value_count": 0
+    },
+    "DateTime": {
+      "raw_type": "string",
+      "target_type": "timestamp",
+      "expected_format": "%Y-%m-%d %H:%M:%S.%f",
+      "missing_count": 0,
+      "unparseable_count": 0
+    },
+    "KWH/hh (per half hour) ": {
+      "raw_type": "string (leading whitespace + 'Null' tokens)",
+      "target_type": "double / float64",
+      "null_token_count": 5560,
+      "empty_count": 0,
+      "other_non_numeric_count": 0,
+      "valid_numeric_count": 167926914
+    }
+  },
+  "missing_values_summary": {
+    "LCLid": {
+      "count": 0,
+      "percentage": 0.0
+    },
+    "stdorToU": {
+      "count": 0,
+      "percentage": 0.0
+    },
+    "DateTime": {
+      "count": 0,
+      "percentage": 0.0
+    },
+    "KWH/hh (per half hour) ": {
+      "count": 5560,
+      "percentage": 0.003311,
+      "breakdown": {
+        "literal_Null_string": 5560,
+        "empty_string": 0,
+        "other_non_numeric": 0
+      }
+    },
+    "unusual_missing_rate_files": {
+      "mean_missing_kwh_pct": 0.003311,
+      "std_missing_kwh_pct": 0.000406,
+      "q1_pct": 0.0031,
+      "q3_pct": 0.0035,
+      "iqr_upper_fence_pct": 0.0041,
+      "z2_upper_fence_pct": 0.004124,
+      "files_above_iqr_fence_count": 12,
+      "files_above_iqr_fence": [
+        {
+          "file_name": "LCL-June2015v2_154.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 42,
+          "missing_kwh_pct": 0.0042
+        },
+        {
+          "file_name": "LCL-June2015v2_156.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 42,
+          "missing_kwh_pct": 0.0042
+        },
+        {
+          "file_name": "LCL-June2015v2_81.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 44,
+          "missing_kwh_pct": 0.0044
+        },
+        {
+          "file_name": "LCL-June2015v2_83.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 43,
+          "missing_kwh_pct": 0.0043
+        },
+        {
+          "file_name": "LCL-June2015v2_84.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 42,
+          "missing_kwh_pct": 0.0042
+        },
+        {
+          "file_name": "LCL-June2015v2_85.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 43,
+          "missing_kwh_pct": 0.0043
+        },
+        {
+          "file_name": "LCL-June2015v2_86.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 42,
+          "missing_kwh_pct": 0.0042
+        },
+        {
+          "file_name": "LCL-June2015v2_87.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 43,
+          "missing_kwh_pct": 0.0043
+        },
+        {
+          "file_name": "LCL-June2015v2_88.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 43,
+          "missing_kwh_pct": 0.0043
+        },
+        {
+          "file_name": "LCL-June2015v2_89.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 43,
+          "missing_kwh_pct": 0.0043
+        },
+        {
+          "file_name": "LCL-June2015v2_90.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 42,
+          "missing_kwh_pct": 0.0042
+        },
+        {
+          "file_name": "LCL-June2015v2_91.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 44,
+          "missing_kwh_pct": 0.0044
+        }
+      ],
+      "files_above_z2_fence_count": 12,
+      "files_above_z2_fence": [
+        {
+          "file_name": "LCL-June2015v2_154.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 42,
+          "missing_kwh_pct": 0.0042
+        },
+        {
+          "file_name": "LCL-June2015v2_156.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 42,
+          "missing_kwh_pct": 0.0042
+        },
+        {
+          "file_name": "LCL-June2015v2_81.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 44,
+          "missing_kwh_pct": 0.0044
+        },
+        {
+          "file_name": "LCL-June2015v2_83.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 43,
+          "missing_kwh_pct": 0.0043
+        },
+        {
+          "file_name": "LCL-June2015v2_84.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 42,
+          "missing_kwh_pct": 0.0042
+        },
+        {
+          "file_name": "LCL-June2015v2_85.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 43,
+          "missing_kwh_pct": 0.0043
+        },
+        {
+          "file_name": "LCL-June2015v2_86.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 42,
+          "missing_kwh_pct": 0.0042
+        },
+        {
+          "file_name": "LCL-June2015v2_87.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 43,
+          "missing_kwh_pct": 0.0043
+        },
+        {
+          "file_name": "LCL-June2015v2_88.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 43,
+          "missing_kwh_pct": 0.0043
+        },
+        {
+          "file_name": "LCL-June2015v2_89.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 43,
+          "missing_kwh_pct": 0.0043
+        },
+        {
+          "file_name": "LCL-June2015v2_90.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 42,
+          "missing_kwh_pct": 0.0042
+        },
+        {
+          "file_name": "LCL-June2015v2_91.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 44,
+          "missing_kwh_pct": 0.0044
+        }
+      ],
+      "top_10_highest_missing_files": [
+        {
+          "file_name": "LCL-June2015v2_91.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 44,
+          "missing_kwh_pct": 0.0044
+        },
+        {
+          "file_name": "LCL-June2015v2_81.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 44,
+          "missing_kwh_pct": 0.0044
+        },
+        {
+          "file_name": "LCL-June2015v2_87.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 43,
+          "missing_kwh_pct": 0.0043
+        },
+        {
+          "file_name": "LCL-June2015v2_88.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 43,
+          "missing_kwh_pct": 0.0043
+        },
+        {
+          "file_name": "LCL-June2015v2_83.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 43,
+          "missing_kwh_pct": 0.0043
+        },
+        {
+          "file_name": "LCL-June2015v2_89.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 43,
+          "missing_kwh_pct": 0.0043
+        },
+        {
+          "file_name": "LCL-June2015v2_85.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 43,
+          "missing_kwh_pct": 0.0043
+        },
+        {
+          "file_name": "LCL-June2015v2_156.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 42,
+          "missing_kwh_pct": 0.0042
+        },
+        {
+          "file_name": "LCL-June2015v2_90.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 42,
+          "missing_kwh_pct": 0.0042
+        },
+        {
+          "file_name": "LCL-June2015v2_86.csv",
+          "row_count": 1000000,
+          "total_kwh_missing_or_unparseable": 42,
+          "missing_kwh_pct": 0.0042
+        }
+      ]
+    }
+  },
+  "invalid_and_suspicious_records": {
+    "internal_repeated_header_rows": 0,
+    "invalid_timestamps": 0,
+    "non_numeric_kwh_excluding_null": 0,
+    "negative_kwh_records": 0,
+    "suspicious_high_kwh_gt_threshold": {
+      "threshold_kwh_per_half_hour": 20.0,
+      "count": 0,
+      "percentage_of_valid": 0.0
+    },
+    "valid_zero_consumption_records": {
+      "count": 2002920,
+      "percentage_of_valid": 1.1927,
+      "interpretation": "Valid zero half-hour readings (e.g. standby/unoccupied period or low-draw interval), NOT treated as missing or invalid."
+    },
+    "traceability_sample_count": 840
+  },
+  "duplicates_summary": {
+    "within_file_exact_duplicate_rows": 115453,
+    "within_file_exact_duplicate_pct": 0.06875,
+    "within_file_key_duplicate_rows_lclid_datetime": 115453,
+    "within_file_key_duplicate_pct": 0.06875,
+    "within_file_conflicting_key_duplicates": 0,
+    "files_with_exact_duplicates": 168,
+    "files_with_key_duplicates": 168,
+    "cross_file_shared_meters": 167,
+    "documented_deduplication_rule": "Raw files are preserved unmodified. For distributed Spark preparation: (1) strip whitespace and cast types; (2) drop exact duplicates on all 4 columns; (3) for remaining duplicate (lcl_id, measured_at) keys, log conflicts if kwh_hh differs and retain deterministic latest/valid measurement in downstream curated layer."
+  }
+}
