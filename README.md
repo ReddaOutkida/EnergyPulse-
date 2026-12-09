@@ -2,7 +2,7 @@
 
 **Module académique :** Processus Décisionnel Big Data — EMSI Marrakech (2026–2027)  
 **Encadrante :** Pr. BENHADDI Meriem  
-**Réalisé par :** ETTAOUSSI Nouhaila & OUTKIDA Redda  
+**Réalisé par :** ETTAOUSSI Nouhaila & OUTKIDA Redda & STEVEN Kabre
 
 ---
 
