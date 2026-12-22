@@ -1,0 +1,5 @@
+tariff_period,record_count,distinct_meters,valid_kwh_count,total_kwh,mean_kwh,stddev_kwh,pct_of_2013_tou_kwh
+High,849851,1117,849851,191732.41,0.225607,0.293696,5.161
+Low,1787739,1117,1787739,373580.21,0.208968,0.294983,10.0559
+Normal,16241847,1117,16241847,3149731.51,0.193927,0.264093,84.7832
+UNMATCHED,5,5,0,,,,

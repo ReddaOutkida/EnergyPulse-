@@ -1,0 +1,5 @@
+day_type,tariff_type,record_count,total_kwh,mean_kwh
+Weekday,Std,95840542,20347943.46,0.21232
+Weekend,Std,38215946,8485497.56,0.222041
+Weekday,ToU,24135989,4736405.42,0.196247
+Weekend,ToU,9624544,1969976.86,0.204683

@@ -1,0 +1,3 @@
+tariff_type,record_count,distinct_meters,valid_kwh_count,total_kwh,mean_kwh,stddev_kwh
+Std,74144787,4411,74144780,15900694.49,0.214455,0.30291
+ToU,18879442,1117,18879437,3715044.13,0.196777,0.268667

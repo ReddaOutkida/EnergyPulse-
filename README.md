@@ -1,8 +1,9 @@
-# EnergyPulse — Phase 1 : Gestion et Importation des Données
+# EnergyPulse — Traitement Distribué Big Data (Phases 1 & 2)
 
 **Module académique :** Processus Décisionnel Big Data — EMSI Marrakech (2026–2027)  
 **Encadrante :** Pr. BENHADDI Meriem  
-**Réalisé par :** ETTAOUSSI Nouhaila & OUTKIDA Redda & STEVEN Kabre
+**Réalisé par :** ETTAOUSSI Nouhaila & OUTKIDA Redda & STEVEN Kabre  
+**Branche active Phase 2 :** `feature/phase-2-spark`  
 
 ---
 
@@ -40,24 +41,38 @@ EnergyPulse/
 │   ├── raw/
 │   │   ├── consumption/            # 168 fichiers CSV extraits (7,96 Go, ignorés par Git)
 │   │   └── tariffs/                # Copie vérifiée (SHA-256) de Tariffs.xlsx
-│   ├── processed/                  # Échantillons standardisés et tarifs 2013 nettoyés
-│   └── metadata/                   # Inventaires, manifestes et contrats de schéma JSON
+│   ├── processed/                  # Échantillons, tarifs nettoyés et datasets Parquet (ignorés par Git)
+│   └── metadata/                   # Inventaires, manifestes (Phases 1 & 2) et contrats de schéma JSON
+├── docs/
+│   └── phase3_roadmap.md           # Feuille de route planifiée pour la Phase 3
 ├── notebooks/
-│   └── 01_data_exploration.ipynb   # Notebook d'exploration et de validation exécuté
+│   ├── 01_data_exploration.ipynb   # Phase 1 : exploration et validation par chunks
+│   └── 02_spark_processing.ipynb   # Phase 2 : ingestion Spark, Parquet et requêtes Spark SQL
 ├── src/
-│   └── data_ingestion/
+│   ├── data_ingestion/             # Phase 1 : ingestion, qualité et contrats de schéma
+│   │   ├── __init__.py
+│   │   ├── config.py               # Configuration centralisée des chemins et paramètres
+│   │   ├── extract.py              # Extraction et vérification d'intégrité ZIP / XLSX
+│   │   ├── inspect_consumption.py  # Inspection par chunks des 168 CSV
+│   │   ├── inspect_tariffs.py      # Inspection OpenPyXL / Pandas de Tariffs.xlsx
+│   │   ├── data_quality.py         # Validation des types, manquants et doublons
+│   │   ├── prepare_data.py         # Schémas cibles Spark et échantillons standardisés
+│   │   └── utils.py                # Journalisation, hachage et utilitaires JSON/fichiers
+│   └── spark_processing/           # Phase 2 : traitement distribué Apache Spark
 │       ├── __init__.py
-│       ├── config.py               # Configuration centralisée des chemins et paramètres
-│       ├── extract.py              # Extraction et vérification d'intégrité ZIP / XLSX
-│       ├── inspect_consumption.py  # Inspection par chunks des 168 CSV
-│       ├── inspect_tariffs.py      # Inspection OpenPyXL / Pandas de Tariffs.xlsx
-│       ├── data_quality.py         # Validation des types, manquants et doublons
-│       ├── prepare_data.py         # Schémas cibles Spark et échantillons standardisés
-│       └── utils.py                # Journalisation, hachage et utilitaires JSON/fichiers
+│       ├── config.py               # Paramètres Spark locaux et chemins Parquet
+│       ├── spark_session.py        # Découverte SPARK_HOME/JAVA_HOME et SparkSession UTC
+│       ├── schemas.py              # Conversion des contrats JSON en StructType PySpark
+│       ├── ingestion.py            # Ingestion CSV, validation, déduplication et Parquet
+│       ├── tariffs.py              # Parquet Tariffs 2013 et enrichissement ToU 2013
+│       ├── analytics.py            # Requêtes Spark SQL et graphiques exploratoires
+│       └── pipeline.py             # Orchestration CLI complète de la Phase 2
 ├── reports/
-│   └── data_quality/               # Rapports JSON/Markdown, métriques CSV et graphiques
+│   ├── data_quality/               # Rapports Phase 1 (JSON/Markdown, CSV, graphiques)
+│   └── spark_processing/           # Rapports Phase 2 (Spark SQL JSON/CSV, rapport MD, graphiques)
 ├── tests/
-│   └── test_data_ingestion.py      # Suite de tests unitaires et d'intégration (pytest)
+│   ├── test_data_ingestion.py      # Tests Phase 1 (pytest)
+│   └── test_spark_processing.py    # Tests unitaires et d'intégration PySpark Phase 2 (pytest)
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -155,13 +170,55 @@ Sélectionnez le noyau **Python (EnergyPulse)** si nécessaire, puis exécutez l
 - **Catégories tarifaires :** `Normal` (15 072 soit 86,03 %), `Low` (1 660 soit 9,47 %), `High` (788 soit 4,50 %).
 - **Limitation de rapprochement :** Ce fichier ne couvre que 2013 et s'applique conceptuellement aux compteurs `ToU` ; il ne peut donc pas être joint globalement aux années 2011, 2012 et 2014 sans filtrage explicite.
 
-## 9. Limites et travaux restants (Phases suivantes)
+## 9. Phase 2 — Traitement distribué avec Apache Spark (`feature/phase-2-spark`)
+
+### 9.1 Environnement Apache Spark réutilisé
+
+La Phase 2 réutilise directement l'installation locale existante sans réinstallation :
+- **Apache Spark :** `3.5.8` (`SPARK_HOME=C:\Spark\spark-3.5.8-bin-hadoop3`)
+- **Java :** OpenJDK `11.0.0.2` (`JAVA_HOME=C:\Program Files\Java\jdk-11`)
+- **Hadoop Windows (`winutils`) :** `HADOOP_HOME=C:\hadoop\hadoop-3.2.0`
+- **Python :** `3.11.14` dans `.venv` (compatibilité validée avec les workers PySpark 3.5.8 sous Windows ; Python 3.13+ provoque `WinError 10038` dans `socket.py`).
+- **Configuration Spark :** `local[*]`, `spark.driver.memory=2g`, `spark.sql.shuffle.partitions=128`, compression Parquet `snappy`, fuseau horaire `UTC`.
+
+### 9.2 Exécution du pipeline Phase 2
+
+```powershell
+# Exécuter le pipeline Spark complet sur les 168 CSV
+.\.venv\Scripts\python.exe -m src.spark_processing.pipeline
+
+# Optionnel : ré-exécuter uniquement les requêtes Spark SQL sur le Parquet existant
+.\.venv\Scripts\python.exe -m src.spark_processing.pipeline --skip-parquet
+
+# Exécuter l'ensemble des tests (Phase 1 + Phase 2)
+.\.venv\Scripts\python.exe -m pytest -v
+
+# Ouvrir ou exécuter le notebook Phase 2
+.\.venv\Scripts\python.exe -m jupyter notebook notebooks/02_spark_processing.ipynb
+```
+
+### 9.3 Résultats réels obtenus sous Apache Spark
+
+- **Ingestion et validation (168 CSV) :** `167 932 474` lignes lues, `0` ligne rejetée en quarantaine, `5 560` valeurs `'Null'` préservées en `NULL`, `2 002 920` zéros légitimes (`0.0 kWh`) conservés pré-déduplication.
+- **Déduplication distribuée sur `(lcl_id, measured_at)` :** `115 453` doublons supprimés (`0,06875 %`), **`0` clé conflictuelle**, aboutissant à **`167 817 021` mesures uniques** sur **5 566 compteurs**.
+- **Stockage Parquet partitionné (`year`, `month`) :** **`566,17 Mo`** répartis sur **28 fichiers Parquet** (28 partitions de `2011-11` à `2014-02`), soit un taux de compression d'environ **14,4×** par rapport aux 7,96 Go CSV bruts.
+- **Indicateurs Spark SQL globaux :**
+  - Consommation totale cumulée dédupliquée : **`35 539 823,31 kWh`** (moyenne : **`0,211784 kWh`**, écart-type : **`0,297246 kWh`**, max : **`10,761 kWh`**)
+  - Zéros légitimes dédupliqués : **`2 001 552`**
+  - Quantiles approximatifs : `Q25=0,058`, `Médiane=0,117`, `Q75=0,239`, `P95=0,747`, `P99=1,490`
+- **Enrichissement tarifaire 2013 (`ToU` uniquement) :**
+  - `Tariffs.xlsx` (`tariffs_2013_parquet`) : `17 520` intervalles (`103,36 Ko`).
+  - Mesures `ToU` 2013 filtrées : **`18 879 442`** (`61,62 Mo` en Parquet partitionné par `month`), sur **1 117 compteurs**.
+  - Correspondance : **`18 879 437`** appariées (`99,999974 %`) ; **`5`** mesures `NULL` hors grille horaire (`:33:01`, `:23:02`, `:54:31`, `:24:09`) conservées via *left join* comme `UNMATCHED`.
+  - Consommation `ToU` 2013 par période tarifaire : `Normal` (`84,7832 %`, moy. `0,193927 kWh`), `Low` (`10,0559 %`, moy. `0,208968 kWh`), `High` (`5,161 %`, moy. `0,225607 kWh`).
+
+## 10. Limites et feuille de route Phase 3
 
 - **Limites actuelles :**
   - Absence des attributs socio-économiques `Acorn` / `Acorn_grouped` dans les 168 CSV fournis (nécessitant soit l'ajout ultérieur d'un fichier de métadonnées foyers, soit l'adaptation des analyses de profils de la section 3.1.5).
-  - Les doublons inter-fichiers éventuels sur les 167 compteurs partagés entre fichiers consécutifs ainsi que la déduplication complète seront exécutés lors de l'ingestion distribuée sous Apache Spark.
-- **Prochaines étapes prévues par le rapport :**
-  1. Ingestion distribuée des 168 CSV et écriture au format Parquet partitionné avec PySpark (RDD / DataFrames) et déduplication sur `(lcl_id, measured_at)`.
-  2. Analyses globales, par compteur, temporelles et tarifaires (2013 `ToU` vs `Std`) via Spark SQL.
-  3. Détection d'anomalies et prédiction de la consommation avec Spark MLlib.
-  4. Simulation de flux temps réel via Spark Structured Streaming et tableau de bord interactif Streamlit.
+  - Les modèles MLlib, le traitement en streaming et le tableau de bord Streamlit sont réservés à la Phase 3.
+- **Feuille de route Phase 3 (planifiée, non implémentée) :** voir [docs/phase3_roadmap.md](docs/phase3_roadmap.md) :
+  1. Analyses énergétiques avancées (par compteur, temporelles et élasticité tarifaire `ToU` vs `Std`).
+  2. Détection d'anomalies et prédiction de la consommation avec **Spark MLlib**.
+  3. Simulation de flux temps réel par rejeu historique avec **Spark Structured Streaming**.
+  4. Tableau de bord décisionnel interactif sous **Streamlit**.

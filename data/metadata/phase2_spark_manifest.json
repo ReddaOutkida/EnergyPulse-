@@ -1,0 +1,252 @@
+{
+  "generated_at_utc": "2026-12-22T21:10:04.034193+00:00",
+  "environment": {
+    "python_executable": "C:\\Users\\user\\Desktop\\EnergyPulse\\.venv\\Scripts\\python.exe",
+    "python_version": "3.11.14",
+    "java_home": "C:\\Program Files\\Java\\jdk-11",
+    "spark_home": "C:\\Spark\\spark-3.5.8-bin-hadoop3",
+    "hadoop_home": "C:\\hadoop\\hadoop-3.2.0",
+    "pyspark_version": "3.5.8",
+    "pyspark_location": "C:\\Spark\\spark-3.5.8-bin-hadoop3\\python\\pyspark\\__init__.py"
+  },
+  "session_timezone": "UTC",
+  "disk_before": {
+    "checked_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed",
+    "total_bytes": 218004189184,
+    "used_bytes": 205659545600,
+    "free_bytes": 12344643584,
+    "free_gb": 11.5
+  },
+  "max_files_limit": null,
+  "spark_version": "3.5.8",
+  "spark_master": "local[*]",
+  "csv_files_processed": 168,
+  "pre_dedup_quality_metrics": {
+    "total_raw_rows": 167932474,
+    "embedded_header_rows": 0,
+    "data_rows": 167932474,
+    "valid_rows": 167932474,
+    "invalid_rows": 0,
+    "invalid_lclid_rows": 0,
+    "unexpected_tariff_rows": 0,
+    "invalid_datetime_rows": 0,
+    "missing_kwh_null_rows": 5560,
+    "non_numeric_kwh_rows": 0,
+    "negative_kwh_rows": 0,
+    "valid_numeric_kwh_rows": 167926914,
+    "zero_kwh_rows": 2002920,
+    "high_outlier_rows": 0
+  },
+  "deduplication_and_parquet": {
+    "rows_before_dedup": 167932474,
+    "rows_after_dedup": 167817021,
+    "key_duplicates_removed": 115453,
+    "duplicate_keys_affected": 115453,
+    "conflicting_keys_count": 0,
+    "dedup_rate_pct": 0.06875,
+    "parquet_dir": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed\\consumption_parquet",
+    "parquet_stats": {
+      "exists": true,
+      "total_files": 56,
+      "parquet_file_count": 28,
+      "partition_leaf_count": 28,
+      "size_bytes": 593672994,
+      "size_human": "566.17 MB"
+    }
+  },
+  "tariffs_parquet": {
+    "row_count": 17520,
+    "null_count": 0,
+    "period_counts": {
+      "High": 788,
+      "Normal": 15072,
+      "Low": 1660
+    },
+    "parquet_dir": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed\\tariffs_2013_parquet",
+    "parquet_stats": {
+      "exists": true,
+      "total_files": 4,
+      "parquet_file_count": 1,
+      "partition_leaf_count": 1,
+      "size_bytes": 105842,
+      "size_human": "103.36 KB"
+    }
+  },
+  "tou_2013_enrichment": {
+    "filter_applied": "year == 2013 AND tariff_type == 'ToU'",
+    "tou_2013_total_rows": 18879442,
+    "matched_rows": 18879437,
+    "unmatched_rows": 5,
+    "match_rate_pct": 99.999974,
+    "distinct_tou_2013_meters": 1117,
+    "tariff_period_row_counts": {
+      "High": 849851,
+      "Normal": 16241847,
+      "Low": 1787739,
+      "UNMATCHED": 5
+    },
+    "parquet_dir": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed\\consumption_2013_tou_enriched_parquet",
+    "parquet_stats": {
+      "exists": true,
+      "total_files": 24,
+      "parquet_file_count": 12,
+      "partition_leaf_count": 12,
+      "size_bytes": 64614075,
+      "size_human": "61.62 MB"
+    }
+  },
+  "spark_sql_summary": {
+    "global_kpis": {
+      "total_records": 167817021,
+      "distinct_meters": 5566,
+      "min_measured_at": "2011-11-23T10:00:00",
+      "max_measured_at": "2014-02-28T00:00:00",
+      "valid_kwh_records": 167811461,
+      "null_kwh_records": 5560,
+      "zero_kwh_records": 2001552,
+      "total_kwh": 35539823.3064,
+      "mean_kwh": 0.211784,
+      "stddev_kwh": 0.297246,
+      "min_kwh": 0.0,
+      "max_kwh": 10.761,
+      "approx_quantiles": {
+        "q25": 0.058,
+        "q50_median": 0.117,
+        "q75": 0.239,
+        "q95": 0.747,
+        "q99": 1.49
+      }
+    },
+    "std_vs_tou_overall": [
+      {
+        "tariff_type": "Std",
+        "record_count": 134056488,
+        "distinct_meters": 4443,
+        "valid_kwh_count": 134052050,
+        "total_kwh": 28833441.02,
+        "mean_kwh": 0.215091,
+        "stddev_kwh": 0.304195
+      },
+      {
+        "tariff_type": "ToU",
+        "record_count": 33760533,
+        "distinct_meters": 1123,
+        "valid_kwh_count": 33759411,
+        "total_kwh": 6706382.28,
+        "mean_kwh": 0.198652,
+        "stddev_kwh": 0.267472
+      }
+    ],
+    "std_vs_tou_2013": [
+      {
+        "tariff_type": "Std",
+        "record_count": 74144787,
+        "distinct_meters": 4411,
+        "valid_kwh_count": 74144780,
+        "total_kwh": 15900694.49,
+        "mean_kwh": 0.214455,
+        "stddev_kwh": 0.30291
+      },
+      {
+        "tariff_type": "ToU",
+        "record_count": 18879442,
+        "distinct_meters": 1117,
+        "valid_kwh_count": 18879437,
+        "total_kwh": 3715044.13,
+        "mean_kwh": 0.196777,
+        "stddev_kwh": 0.268667
+      }
+    ],
+    "tou_2013_by_tariff_period": [
+      {
+        "tariff_period": "High",
+        "record_count": 849851,
+        "distinct_meters": 1117,
+        "valid_kwh_count": 849851,
+        "total_kwh": 191732.41,
+        "mean_kwh": 0.225607,
+        "stddev_kwh": 0.293696,
+        "pct_of_2013_tou_kwh": 5.161
+      },
+      {
+        "tariff_period": "Low",
+        "record_count": 1787739,
+        "distinct_meters": 1117,
+        "valid_kwh_count": 1787739,
+        "total_kwh": 373580.21,
+        "mean_kwh": 0.208968,
+        "stddev_kwh": 0.294983,
+        "pct_of_2013_tou_kwh": 10.0559
+      },
+      {
+        "tariff_period": "Normal",
+        "record_count": 16241847,
+        "distinct_meters": 1117,
+        "valid_kwh_count": 16241847,
+        "total_kwh": 3149731.51,
+        "mean_kwh": 0.193927,
+        "stddev_kwh": 0.264093,
+        "pct_of_2013_tou_kwh": 84.7832
+      },
+      {
+        "tariff_period": "UNMATCHED",
+        "record_count": 5,
+        "distinct_meters": 5,
+        "valid_kwh_count": 0,
+        "total_kwh": null,
+        "mean_kwh": null,
+        "stddev_kwh": null,
+        "pct_of_2013_tou_kwh": null
+      }
+    ],
+    "weekday_vs_weekend": [
+      {
+        "day_type": "Weekday",
+        "tariff_type": "Std",
+        "record_count": 95840542,
+        "total_kwh": 20347943.46,
+        "mean_kwh": 0.21232
+      },
+      {
+        "day_type": "Weekend",
+        "tariff_type": "Std",
+        "record_count": 38215946,
+        "total_kwh": 8485497.56,
+        "mean_kwh": 0.222041
+      },
+      {
+        "day_type": "Weekday",
+        "tariff_type": "ToU",
+        "record_count": 24135989,
+        "total_kwh": 4736405.42,
+        "mean_kwh": 0.196247
+      },
+      {
+        "day_type": "Weekend",
+        "tariff_type": "ToU",
+        "record_count": 9624544,
+        "total_kwh": 1969976.86,
+        "mean_kwh": 0.204683
+      }
+    ],
+    "generated_figures": [
+      "C:\\Users\\user\\Desktop\\EnergyPulse\\reports\\spark_processing\\figures\\monthly_consumption_trend.png",
+      "C:\\Users\\user\\Desktop\\EnergyPulse\\reports\\spark_processing\\figures\\tou_2013_tariff_periods.png",
+      "C:\\Users\\user\\Desktop\\EnergyPulse\\reports\\spark_processing\\figures\\tou_2013_hourly_profile.png"
+    ]
+  },
+  "timings_seconds": {
+    "ingestion_validation_seconds": 175.23,
+    "dedup_parquet_seconds": 673.51,
+    "tariffs_enrichment_seconds": 27.19,
+    "spark_sql_analytics_seconds": 160.44,
+    "total_seconds": 1041.79
+  },
+  "disk_after": {
+    "checked_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed",
+    "total_bytes": 218004189184,
+    "used_bytes": 205974310912,
+    "free_bytes": 12029878272,
+    "free_gb": 11.2
+  }
+}

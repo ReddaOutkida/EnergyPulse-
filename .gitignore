@@ -15,6 +15,7 @@ __pycache__/
 dataset/
 data/raw/
 data/processed/
+data/.spark_tmp/
 *.zip
 *.tar.gz
 *.parquet
