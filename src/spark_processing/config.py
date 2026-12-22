@@ -32,6 +32,8 @@ class SparkProcessingConfig:
     )
     spark_stage_dir: Path = PROJECT_ROOT / "data" / "processed" / "_tmp_dedup_stage"
     spark_local_dir: Path = PROJECT_ROOT / "data" / ".spark_tmp"
+    spark_warehouse_dir: Path = PROJECT_ROOT / "data" / "processed" / "spark_warehouse"
+    metastore_db_dir: Path = PROJECT_ROOT / "data" / "processed" / "spark_metastore_db"
 
     phase2_reports_dir: Path = PROJECT_ROOT / "reports" / "spark_processing"
     phase2_figures_dir: Path = PROJECT_ROOT / "reports" / "spark_processing" / "figures"

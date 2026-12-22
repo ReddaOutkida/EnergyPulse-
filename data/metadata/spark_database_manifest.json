@@ -1,0 +1,133 @@
+{
+  "generated_at_utc": "2026-12-22T23:13:02.979536+00:00",
+  "registration": {
+    "database": "energypulse",
+    "tables": [
+      "consumption",
+      "consumption_tou_2013",
+      "tariffs_2013"
+    ],
+    "locations": {
+      "consumption": "file:///C:/Users/user/Desktop/EnergyPulse/data/processed/consumption_parquet",
+      "tariffs_2013": "file:///C:/Users/user/Desktop/EnergyPulse/data/processed/tariffs_2013_parquet",
+      "consumption_tou_2013": "file:///C:/Users/user/Desktop/EnergyPulse/data/processed/consumption_2013_tou_enriched_parquet"
+    },
+    "partition_counts": {
+      "consumption": 28,
+      "consumption_tou_2013": 12
+    }
+  },
+  "cross_session_verification": {
+    "databases": [
+      "default",
+      "energypulse"
+    ],
+    "tables": [
+      {
+        "name": "consumption",
+        "tableType": "EXTERNAL",
+        "isTemporary": false
+      },
+      {
+        "name": "consumption_tou_2013",
+        "tableType": "EXTERNAL",
+        "isTemporary": false
+      },
+      {
+        "name": "tariffs_2013",
+        "tableType": "EXTERNAL",
+        "isTemporary": false
+      }
+    ],
+    "consumption_summary": {
+      "total_records": 167817021,
+      "distinct_meters": 5566,
+      "total_kwh": 35539823.31,
+      "mean_kwh": 0.211784
+    },
+    "tariffs_2013_summary": [
+      {
+        "tariff_period": "Normal",
+        "interval_count": 15072
+      },
+      {
+        "tariff_period": "Low",
+        "interval_count": 1660
+      },
+      {
+        "tariff_period": "High",
+        "interval_count": 788
+      }
+    ],
+    "consumption_tou_2013_summary": [
+      {
+        "tariff_period": "High",
+        "record_count": 849851,
+        "total_kwh": 191732.41,
+        "mean_kwh": 0.225607
+      },
+      {
+        "tariff_period": "Low",
+        "record_count": 1787739,
+        "total_kwh": 373580.21,
+        "mean_kwh": 0.208968
+      },
+      {
+        "tariff_period": "Normal",
+        "record_count": 16241847,
+        "total_kwh": 3149731.51,
+        "mean_kwh": 0.193927
+      },
+      {
+        "tariff_period": "UNMATCHED",
+        "record_count": 5,
+        "total_kwh": null,
+        "mean_kwh": null
+      }
+    ],
+    "jan_2013_join_sample": [
+      {
+        "tariff_type": "Std",
+        "tariff_period": "High",
+        "record_count": 263508,
+        "mean_kwh": 0.308395
+      },
+      {
+        "tariff_type": "Std",
+        "tariff_period": "Normal",
+        "record_count": 5559687,
+        "mean_kwh": 0.266172
+      },
+      {
+        "tariff_type": "Std",
+        "tariff_period": "Low",
+        "record_count": 710494,
+        "mean_kwh": 0.26468
+      },
+      {
+        "tariff_type": "Std",
+        "tariff_period": "UNMATCHED",
+        "record_count": 1,
+        "mean_kwh": null
+      },
+      {
+        "tariff_type": "ToU",
+        "tariff_period": "Low",
+        "record_count": 179483,
+        "mean_kwh": 0.262481
+      },
+      {
+        "tariff_type": "ToU",
+        "tariff_period": "High",
+        "record_count": 66567,
+        "mean_kwh": 0.261746
+      },
+      {
+        "tariff_type": "ToU",
+        "tariff_period": "Normal",
+        "record_count": 1404446,
+        "mean_kwh": 0.243607
+      }
+    ]
+  }
+}

@@ -3,7 +3,7 @@
 **Module académique :** Processus Décisionnel Big Data — EMSI Marrakech (2026–2027)  
 **Encadrante :** Pr. BENHADDI Meriem  
 **Réalisé par :** ETTAOUSSI Nouhaila & OUTKIDA Redda & STEVEN Kabre  
-**Branche active Phase 2 :** `feature/phase-2-spark`  
+**Branche active :** `feature/rdd-spark-database` (basée sur `feature/phase-2-spark`)  
 
 ---
 
@@ -47,7 +47,8 @@ EnergyPulse/
 │   └── phase3_roadmap.md           # Feuille de route planifiée pour la Phase 3
 ├── notebooks/
 │   ├── 01_data_exploration.ipynb   # Phase 1 : exploration et validation par chunks
-│   └── 02_spark_processing.ipynb   # Phase 2 : ingestion Spark, Parquet et requêtes Spark SQL
+│   ├── 02_spark_processing.ipynb   # Phase 2 : ingestion Spark, Parquet et requêtes Spark SQL
+│   └── 03_rdd_processing.ipynb     # Amélioration 1 : transformations/actions Spark RDD
 ├── src/
 │   ├── data_ingestion/             # Phase 1 : ingestion, qualité et contrats de schéma
 │   │   ├── __init__.py
@@ -60,19 +61,22 @@ EnergyPulse/
 │   │   └── utils.py                # Journalisation, hachage et utilitaires JSON/fichiers
 │   └── spark_processing/           # Phase 2 : traitement distribué Apache Spark
 │       ├── __init__.py
-│       ├── config.py               # Paramètres Spark locaux et chemins Parquet
-│       ├── spark_session.py        # Découverte SPARK_HOME/JAVA_HOME et SparkSession UTC
+│       ├── config.py               # Paramètres Spark locaux, chemins Parquet et Hive/Derby
+│       ├── spark_session.py        # Découverte SPARK_HOME/JAVA_HOME et SparkSession UTC/Hive
 │       ├── schemas.py              # Conversion des contrats JSON en StructType PySpark
 │       ├── ingestion.py            # Ingestion CSV, validation, déduplication et Parquet
 │       ├── tariffs.py              # Parquet Tariffs 2013 et enrichissement ToU 2013
 │       ├── analytics.py            # Requêtes Spark SQL et graphiques exploratoires
+│       ├── rdd_analytics.py        # Traitement distribué par RDD (map, filter, flatMap, reduceByKey)
+│       ├── database.py             # Création et vérification de la base Spark SQL 'energypulse'
 │       └── pipeline.py             # Orchestration CLI complète de la Phase 2
 ├── reports/
 │   ├── data_quality/               # Rapports Phase 1 (JSON/Markdown, CSV, graphiques)
-│   └── spark_processing/           # Rapports Phase 2 (Spark SQL JSON/CSV, rapport MD, graphiques)
+│   └── spark_processing/           # Rapports Phase 2 (Spark SQL, base 'energypulse', graphiques)
 ├── tests/
 │   ├── test_data_ingestion.py      # Tests Phase 1 (pytest)
-│   └── test_spark_processing.py    # Tests unitaires et d'intégration PySpark Phase 2 (pytest)
+│   ├── test_spark_processing.py    # Tests Phase 2 Parquet & Spark SQL (pytest)
+│   └── test_rdd_and_database.py    # Tests Spark RDD et persistance base 'energypulse' (pytest)
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -195,7 +199,28 @@ La Phase 2 réutilise directement l'installation locale existante sans réinstal
 
 # Ouvrir ou exécuter le notebook Phase 2
 .\.venv\Scripts\python.exe -m jupyter notebook notebooks/02_spark_processing.ipynb
+
+# Enregistrer et vérifier la base Spark SQL persistante 'energypulse'
+.\.venv\Scripts\python.exe -m src.spark_processing.database
+
+# Ouvrir le notebook de démonstration Spark RDD
+.\.venv\Scripts\python.exe -m jupyter notebook notebooks/03_rdd_processing.ipynb
 ```
+
+### 9.4 Améliorations complémentaires (`feature/rdd-spark-database`)
+
+1. **Traitement distribué par Spark RDD ([notebooks/03_rdd_processing.ipynb](notebooks/03_rdd_processing.ipynb) & [src/spark_processing/rdd_analytics.py](src/spark_processing/rdd_analytics.py)) :**
+   - Création d'un RDD à partir d'une tranche représentative de `energypulse.consumption` (janvier 2013, `lcl_id <= 'MAC000030'`, `42 381` mesures dont `2 008` zéros légitimes sur `29` compteurs).
+   - Démonstration complète de `map`, `filter`, `flatMap` (`84 762` paires étiquetées `METER:`/`TARIFF:`), `reduceByKey`, `mapValues`, et actions `count`, `take`, `collect` (uniquement sur les agrégats finaux).
+   - Validation croisée exacte avec l'API DataFrame : écart maximal de `0,00000000 kWh`.
+
+2. **Base de données Spark SQL persistante `energypulse` ([src/spark_processing/database.py](src/spark_processing/database.py) & [reports/spark_processing/spark_database_report.md](reports/spark_processing/spark_database_report.md)) :**
+   - Metastore Hive embarqué Apache Derby (`data/processed/spark_metastore_db`, `enableHiveSupport()`) permettant la persistance inter-sessions sans duplication de fichiers Parquet.
+   - Trois tables externes enregistrées sur les données Parquet existantes :
+     - `energypulse.consumption` (`EXTERNAL`, partitionnée par `year, month` — 28 partitions, `167 817 021` lignes)
+     - `energypulse.tariffs_2013` (`EXTERNAL`, `17 520` intervalles)
+     - `energypulse.consumption_tou_2013` (`EXTERNAL`, partitionnée par `month` — 12 partitions, `18 879 442` lignes)
+   - Persistance vérifiée dans une nouvelle `SparkSession` indépendante (voir [data/metadata/spark_database_manifest.json](data/metadata/spark_database_manifest.json)).
 
 ### 9.3 Résultats réels obtenus sous Apache Spark
 

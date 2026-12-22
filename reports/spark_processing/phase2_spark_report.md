@@ -69,3 +69,21 @@
 - **Tarifs & enrichissement 2013 `ToU` :** 27.19 s
 - **Analyses Spark SQL & graphiques :** 160.44 s
 - **Durée totale :** 1041.79 s
+
+## 7. Améliorations complémentaires : Spark RDD et Base Spark SQL `energypulse`
+
+### 7.1 Démonstration Spark RDD (`notebooks/03_rdd_processing.ipynb`)
+
+- **Tranche représentative (`energypulse.consumption`, janvier 2013, `lcl_id <= 'MAC000030'`) :** `42 381` mesures (`2 008` zéros légitimes) sur `29` compteurs distincts.
+- **Chaîne RDD :** `df.rdd` → `map` (projection en tuples légers) → `filter` (exclusion des `NULL`, conservation des zéros) → `flatMap` (`84 762` paires étiquetées `METER:` et `TARIFF:`) → `reduceByKey` → `mapValues` (total, compteur de relevés, moyenne kWh).
+- **Actions :** `count`, `take(5)` et `collect` exclusivement sur les résultats agrégés (`29` compteurs et `2` tarifs).
+- **Validation croisée :** écart maximal de `0.00000000 kWh` par rapport à `DataFrame.groupBy("lcl_id")`.
+
+### 7.2 Base de données Spark SQL persistante `energypulse`
+
+- **Metastore :** Apache Derby embarqué (`data/processed/spark_metastore_db`, `enableHiveSupport()`), zéro duplication des fichiers Parquet.
+- **Tables externes enregistrées :**
+  - `energypulse.consumption` (`EXTERNAL`, partitionnée par `year, month`, 28 partitions, `167 817 021` lignes).
+  - `energypulse.tariffs_2013` (`EXTERNAL`, `17 520` lignes).
+  - `energypulse.consumption_tou_2013` (`EXTERNAL`, partitionnée par `month`, 12 partitions, `18 879 442` lignes).
+- **Vérification inter-sessions :** base et tables redécouvertes et requêtées avec succès dans une nouvelle `SparkSession` (`data/metadata/spark_database_manifest.json` et `reports/spark_processing/spark_database_report.md`).

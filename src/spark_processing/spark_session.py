@@ -52,7 +52,7 @@ def inspect_spark_environment() -> dict[str, Any]:
 
 
 def ensure_phase2_directories(config: SparkProcessingConfig | None = None) -> None:
-    """Ensure all Phase 2 output, metadata, and report directories exist."""
+    """Ensure all Phase 2 output, metadata, warehouse, and report directories exist."""
     cfg = config or get_spark_config()
     for path in (
         cfg.processed_dir,
@@ -60,6 +60,7 @@ def ensure_phase2_directories(config: SparkProcessingConfig | None = None) -> No
         cfg.phase2_reports_dir,
         cfg.phase2_figures_dir,
         cfg.spark_local_dir,
+        cfg.spark_warehouse_dir,
     ):
         path.mkdir(parents=True, exist_ok=True)
 
@@ -70,6 +71,7 @@ def create_spark_session(
     master: str | None = None,
     driver_memory: str | None = None,
     shuffle_partitions: int | None = None,
+    enable_hive: bool = True,
 ):
     """Create and configure a local SparkSession reusing the existing Spark installation."""
     env_info = ensure_pyspark_on_path()
@@ -96,6 +98,19 @@ def create_spark_session(
         .config("spark.local.dir", str(cfg.spark_local_dir))
         .config("spark.ui.showConsoleProgress", "false")
     )
+
+    if enable_hive:
+        metastore_path = cfg.metastore_db_dir.resolve().as_posix()
+        derby_home = cfg.processed_dir.resolve().as_posix()
+        builder = (
+            builder.config("spark.sql.warehouse.dir", cfg.spark_warehouse_dir.resolve().as_uri())
+            .config(
+                "spark.hadoop.javax.jdo.option.ConnectionURL",
+                f"jdbc:derby:;databaseName={metastore_path};create=true",
+            )
+            .config("spark.driver.extraJavaOptions", f"-Dderby.system.home={derby_home}")
+            .enableHiveSupport()
+        )
 
     spark = builder.getOrCreate()
     spark.sparkContext.setLogLevel("WARN")
