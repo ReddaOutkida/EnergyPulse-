@@ -1,0 +1,208 @@
+{
+  "executed_at_utc": "2026-12-24T18:54:02.686219+00:00",
+  "replay_setup": {
+    "replay_date": "2013-01-15",
+    "meter_count": 120,
+    "total_replay_rows": 5759,
+    "batch_count": 12,
+    "batch_files": [
+      "replay_batch_00.csv",
+      "replay_batch_01.csv",
+      "replay_batch_02.csv",
+      "replay_batch_03.csv",
+      "replay_batch_04.csv",
+      "replay_batch_05.csv",
+      "replay_batch_06.csv",
+      "replay_batch_07.csv",
+      "replay_batch_08.csv",
+      "replay_batch_09.csv",
+      "replay_batch_10.csv",
+      "replay_batch_11.csv"
+    ],
+    "input_dir": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed\\phase3\\streaming_replay_input"
+  },
+  "trigger_mode": "availableNow (maxFilesPerTrigger=1)",
+  "batches_executed": 12,
+  "total_events_processed": 5759,
+  "total_streaming_kwh": 1761.402,
+  "high_usage_alert_threshold_kwh": 2.0,
+  "total_high_usage_alerts": 65,
+  "window_count": 48,
+  "batch_progress": [
+    {
+      "batchId": 0,
+      "numInputRows": 480,
+      "inputRowsPerSecond": 0.0,
+      "processedRowsPerSecond": 16.90200359167576
+    },
+    {
+      "batchId": 1,
+      "numInputRows": 480,
+      "inputRowsPerSecond": 16.880604888341832,
+      "processedRowsPerSecond": 21.885828925770564
+    },
+    {
+      "batchId": 2,
+      "numInputRows": 480,
+      "inputRowsPerSecond": 21.884831076460127,
+      "processedRowsPerSecond": 23.129186141762638
+    },
+    {
+      "batchId": 3,
+      "numInputRows": 480,
+      "inputRowsPerSecond": 23.12807169702226,
+      "processedRowsPerSecond": 21.35706340378198
+    },
+    {
+      "batchId": 4,
+      "numInputRows": 480,
+      "inputRowsPerSecond": 21.355163055567914,
+      "processedRowsPerSecond": 21.110964507190925
+    },
+    {
+      "batchId": 5,
+      "numInputRows": 480,
+      "inputRowsPerSecond": 21.110036062978274,
+      "processedRowsPerSecond": 19.226147560682527
+    },
+    {
+      "batchId": 6,
+      "numInputRows": 480,
+      "inputRowsPerSecond": 19.225377498297753,
+      "processedRowsPerSecond": 21.382751247327157
+    },
+    {
+      "batchId": 7,
+      "numInputRows": 480,
+      "inputRowsPerSecond": 21.37989399135896,
+      "processedRowsPerSecond": 20.53827392922853
+    },
+    {
+      "batchId": 8,
+      "numInputRows": 480,
+      "inputRowsPerSecond": 20.537395173712135,
+      "processedRowsPerSecond": 24.006001500375092
+    },
+    {
+      "batchId": 9,
+      "numInputRows": 479,
+      "inputRowsPerSecond": 23.95598899724931,
+      "processedRowsPerSecond": 18.62653600871053
+    },
+    {
+      "batchId": 10,
+      "numInputRows": 480,
+      "inputRowsPerSecond": 18.663970759779144,
+      "processedRowsPerSecond": 20.151133501259444
+    },
+    {
+      "batchId": 11,
+      "numInputRows": 480,
+      "inputRowsPerSecond": 20.150287561395405,
+      "processedRowsPerSecond": 17.242618004166964
+    }
+  ],
+  "sample_windows": [
+    {
+      "window_start": "2013-01-15T02:00:00",
+      "window_end": "2013-01-15T03:00:00",
+      "tariff_type": "Std",
+      "event_count": 200,
+      "total_kwh": 68.77,
+      "mean_kwh": 0.34385,
+      "max_kwh": 4.625,
+      "high_usage_alerts": 6
+    },
+    {
+      "window_start": "2013-01-15T02:00:00",
+      "window_end": "2013-01-15T03:00:00",
+      "tariff_type": "ToU",
+      "event_count": 40,
+      "total_kwh": 8.856,
+      "mean_kwh": 0.2214,
+      "max_kwh": 1.239,
+      "high_usage_alerts": 0
+    },
+    {
+      "window_start": "2013-01-15T03:00:00",
+      "window_end": "2013-01-15T04:00:00",
+      "tariff_type": "Std",
+      "event_count": 200,
+      "total_kwh": 60.43,
+      "mean_kwh": 0.30215,
+      "max_kwh": 4.208,
+      "high_usage_alerts": 6
+    },
+    {
+      "window_start": "2013-01-15T03:00:00",
+      "window_end": "2013-01-15T04:00:00",
+      "tariff_type": "ToU",
+      "event_count": 40,
+      "total_kwh": 6.803,
+      "mean_kwh": 0.170075,
+      "max_kwh": 1.171,
+      "high_usage_alerts": 0
+    },
+    {
+      "window_start": "2013-01-15T04:00:00",
+      "window_end": "2013-01-15T05:00:00",
+      "tariff_type": "Std",
+      "event_count": 200,
+      "total_kwh": 48.058,
+      "mean_kwh": 0.24029,
+      "max_kwh": 3.937,
+      "high_usage_alerts": 6
+    },
+    {
+      "window_start": "2013-01-15T04:00:00",
+      "window_end": "2013-01-15T05:00:00",
+      "tariff_type": "ToU",
+      "event_count": 40,
+      "total_kwh": 4.746,
+      "mean_kwh": 0.11865,
+      "max_kwh": 0.329,
+      "high_usage_alerts": 0
+    },
+    {
+      "window_start": "2013-01-15T05:00:00",
+      "window_end": "2013-01-15T06:00:00",
+      "tariff_type": "Std",
+      "event_count": 200,
+      "total_kwh": 42.032,
+      "mean_kwh": 0.21016,
+      "max_kwh": 3.563,
+      "high_usage_alerts": 3
+    },
+    {
+      "window_start": "2013-01-15T05:00:00",
+      "window_end": "2013-01-15T06:00:00",
+      "tariff_type": "ToU",
+      "event_count": 40,
+      "total_kwh": 4.573,
+      "mean_kwh": 0.114325,
+      "max_kwh": 0.321,
+      "high_usage_alerts": 0
+    },
+    {
+      "window_start": "2013-01-15T06:00:00",
+      "window_end": "2013-01-15T07:00:00",
+      "tariff_type": "Std",
+      "event_count": 200,
+      "total_kwh": 37.412,
+      "mean_kwh": 0.18706,
+      "max_kwh": 2.355,
+      "high_usage_alerts": 3
+    },
+    {
+      "window_start": "2013-01-15T06:00:00",
+      "window_end": "2013-01-15T07:00:00",
+      "tariff_type": "ToU",
+      "event_count": 40,
+      "total_kwh": 4.301,
+      "mean_kwh": 0.107525,
+      "max_kwh": 0.376,
+      "high_usage_alerts": 0
+    }
+  ],
+  "output_parquet_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed\\phase3\\streaming_output\\windowed_aggregates.parquet"
+}

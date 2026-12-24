@@ -1,0 +1,1554 @@
+{
+  "generated_at_utc": "2026-12-24T17:59:57.309432+00:00",
+  "disk_before": {
+    "checked_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed",
+    "total_bytes": 218004189184,
+    "used_bytes": 207796117504,
+    "free_bytes": 10208071680,
+    "free_gb": 9.51
+  },
+  "advanced_energy": {
+    "meter_profiles_summary": {
+      "meter_count": 5566,
+      "mean_kwh_quartiles": {
+        "q25": 0.112134,
+        "q50": 0.17358,
+        "q75": 0.267137
+      },
+      "tier_summary": [
+        {
+          "consumption_tier": "High",
+          "tariff_type": "Std",
+          "meter_count": 1107,
+          "avg_meter_mean_kwh": 0.217536,
+          "avg_cv": 1.0034,
+          "tier_total_kwh": 7308227.1
+        },
+        {
+          "consumption_tier": "High",
+          "tariff_type": "ToU",
+          "meter_count": 283,
+          "avg_meter_mean_kwh": 0.215694,
+          "avg_cv": 1.0118,
+          "tier_total_kwh": 1836682.1
+        },
+        {
+          "consumption_tier": "Low",
+          "tariff_type": "Std",
+          "meter_count": 1085,
+          "avg_meter_mean_kwh": 0.078072,
+          "avg_cv": 1.3394,
+          "tier_total_kwh": 2563968.22
+        },
+        {
+          "consumption_tier": "Low",
+          "tariff_type": "ToU",
+          "meter_count": 300,
+          "avg_meter_mean_kwh": 0.078428,
+          "avg_cv": 1.3104,
+          "tier_total_kwh": 718267.99
+        },
+        {
+          "consumption_tier": "Moderate",
+          "tariff_type": "Std",
+          "meter_count": 1099,
+          "avg_meter_mean_kwh": 0.142453,
+          "avg_cv": 1.0583,
+          "tier_total_kwh": 4739159.89
+        },
+        {
+          "consumption_tier": "Moderate",
+          "tariff_type": "ToU",
+          "meter_count": 292,
+          "avg_meter_mean_kwh": 0.143834,
+          "avg_cv": 1.0489,
+          "tier_total_kwh": 1268581.36
+        },
+        {
+          "consumption_tier": "Very High",
+          "tariff_type": "Std",
+          "meter_count": 1152,
+          "avg_meter_mean_kwh": 0.416148,
+          "avg_cv": 0.9478,
+          "tier_total_kwh": 14222085.82
+        },
+        {
+          "consumption_tier": "Very High",
+          "tariff_type": "ToU",
+          "meter_count": 248,
+          "avg_meter_mean_kwh": 0.395438,
+          "avg_cv": 0.9204,
+          "tier_total_kwh": 2882850.84
+        }
+      ],
+      "top_15_meters": [
+        {
+          "lcl_id": "MAC004179",
+          "tariff_type": "Std",
+          "measurement_count": 31084,
+          "valid_kwh_count": 31083,
+          "zero_kwh_count": 0,
+          "null_kwh_count": 1,
+          "total_kwh": 65623.649,
+          "mean_kwh": 2.111239,
+          "stddev_kwh": 0.771043,
+          "min_kwh": 0.61,
+          "max_kwh": 8.171,
+          "active_days": 649,
+          "first_measured_at": "2012-05-21T11:30:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 0.3652,
+          "zero_pct": 0.0,
+          "consumption_tier": "Very High"
+        },
+        {
+          "lcl_id": "MAC005406",
+          "tariff_type": "Std",
+          "measurement_count": 35100,
+          "valid_kwh_count": 35099,
+          "zero_kwh_count": 0,
+          "null_kwh_count": 1,
+          "total_kwh": 51950.872,
+          "mean_kwh": 1.480124,
+          "stddev_kwh": 1.099505,
+          "min_kwh": 0.166,
+          "max_kwh": 9.141,
+          "active_days": 733,
+          "first_measured_at": "2012-02-27T16:00:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 0.7428,
+          "zero_pct": 0.0,
+          "consumption_tier": "Very High"
+        },
+        {
+          "lcl_id": "MAC000557",
+          "tariff_type": "Std",
+          "measurement_count": 32750,
+          "valid_kwh_count": 32749,
+          "zero_kwh_count": 0,
+          "null_kwh_count": 1,
+          "total_kwh": 44660.903,
+          "mean_kwh": 1.363733,
+          "stddev_kwh": 0.402689,
+          "min_kwh": 0.023,
+          "max_kwh": 3.596,
+          "active_days": 689,
+          "first_measured_at": "2012-04-11T10:00:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 0.2953,
+          "zero_pct": 0.0,
+          "consumption_tier": "Very High"
+        },
+        {
+          "lcl_id": "MAC000985",
+          "tariff_type": "ToU",
+          "measurement_count": 31854,
+          "valid_kwh_count": 31853,
+          "zero_kwh_count": 0,
+          "null_kwh_count": 1,
+          "total_kwh": 43031.148,
+          "mean_kwh": 1.350929,
+          "stddev_kwh": 0.856709,
+          "min_kwh": 0.45,
+          "max_kwh": 7.567,
+          "active_days": 668,
+          "first_measured_at": "2012-05-02T10:00:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 0.6342,
+          "zero_pct": 0.0,
+          "consumption_tier": "Very High"
+        },
+        {
+          "lcl_id": "MAC001145",
+          "tariff_type": "Std",
+          "measurement_count": 31506,
+          "valid_kwh_count": 31505,
+          "zero_kwh_count": 95,
+          "null_kwh_count": 1,
+          "total_kwh": 42592.306,
+          "mean_kwh": 1.351922,
+          "stddev_kwh": 1.173166,
+          "min_kwh": 0.0,
+          "max_kwh": 6.046,
+          "active_days": 661,
+          "first_measured_at": "2012-05-09T11:00:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 0.8678,
+          "zero_pct": 0.3015,
+          "consumption_tier": "Very High"
+        },
+        {
+          "lcl_id": "MAC004993",
+          "tariff_type": "Std",
+          "measurement_count": 36597,
+          "valid_kwh_count": 36596,
+          "zero_kwh_count": 36,
+          "null_kwh_count": 1,
+          "total_kwh": 40768.809,
+          "mean_kwh": 1.114024,
+          "stddev_kwh": 0.946872,
+          "min_kwh": 0.0,
+          "max_kwh": 8.051,
+          "active_days": 764,
+          "first_measured_at": "2012-01-27T11:00:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 0.85,
+          "zero_pct": 0.0984,
+          "consumption_tier": "Very High"
+        },
+        {
+          "lcl_id": "MAC000105",
+          "tariff_type": "Std",
+          "measurement_count": 37985,
+          "valid_kwh_count": 37984,
+          "zero_kwh_count": 0,
+          "null_kwh_count": 1,
+          "total_kwh": 40426.194,
+          "mean_kwh": 1.064295,
+          "stddev_kwh": 0.767366,
+          "min_kwh": 0.162,
+          "max_kwh": 6.821,
+          "active_days": 793,
+          "first_measured_at": "2011-12-13T11:00:00",
+          "last_measured_at": "2014-02-12T01:00:00",
+          "cv_variability": 0.721,
+          "zero_pct": 0.0,
+          "consumption_tier": "Very High"
+        },
+        {
+          "lcl_id": "MAC001739",
+          "tariff_type": "Std",
+          "measurement_count": 30263,
+          "valid_kwh_count": 30262,
+          "zero_kwh_count": 0,
+          "null_kwh_count": 1,
+          "total_kwh": 37827.68,
+          "mean_kwh": 1.250006,
+          "stddev_kwh": 0.644259,
+          "min_kwh": 0.204,
+          "max_kwh": 5.046,
+          "active_days": 638,
+          "first_measured_at": "2012-06-01T14:30:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 0.5154,
+          "zero_pct": 0.0,
+          "consumption_tier": "Very High"
+        },
+        {
+          "lcl_id": "MAC004593",
+          "tariff_type": "ToU",
+          "measurement_count": 28586,
+          "valid_kwh_count": 28585,
+          "zero_kwh_count": 0,
+          "null_kwh_count": 1,
+          "total_kwh": 37340.362,
+          "mean_kwh": 1.306292,
+          "stddev_kwh": 0.685534,
+          "min_kwh": 0.102,
+          "max_kwh": 4.646,
+          "active_days": 598,
+          "first_measured_at": "2012-07-11T10:00:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 0.5248,
+          "zero_pct": 0.0,
+          "consumption_tier": "Very High"
+        },
+        {
+          "lcl_id": "MAC003329",
+          "tariff_type": "Std",
+          "measurement_count": 24992,
+          "valid_kwh_count": 24991,
+          "zero_kwh_count": 0,
+          "null_kwh_count": 1,
+          "total_kwh": 36346.253,
+          "mean_kwh": 1.454374,
+          "stddev_kwh": 0.751352,
+          "min_kwh": 0.252,
+          "max_kwh": 4.81,
+          "active_days": 522,
+          "first_measured_at": "2012-09-25T09:00:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 0.5166,
+          "zero_pct": 0.0,
+          "consumption_tier": "Very High"
+        },
+        {
+          "lcl_id": "MAC001315",
+          "tariff_type": "Std",
+          "measurement_count": 31247,
+          "valid_kwh_count": 31246,
+          "zero_kwh_count": 0,
+          "null_kwh_count": 1,
+          "total_kwh": 36071.794,
+          "mean_kwh": 1.154445,
+          "stddev_kwh": 0.789682,
+          "min_kwh": 0.248,
+          "max_kwh": 4.615,
+          "active_days": 653,
+          "first_measured_at": "2012-05-17T01:30:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 0.684,
+          "zero_pct": 0.0,
+          "consumption_tier": "Very High"
+        },
+        {
+          "lcl_id": "MAC001735",
+          "tariff_type": "Std",
+          "measurement_count": 30539,
+          "valid_kwh_count": 30538,
+          "zero_kwh_count": 0,
+          "null_kwh_count": 1,
+          "total_kwh": 35535.51,
+          "mean_kwh": 1.163649,
+          "stddev_kwh": 0.776576,
+          "min_kwh": 0.139,
+          "max_kwh": 4.94,
+          "active_days": 638,
+          "first_measured_at": "2012-06-01T13:30:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 0.6674,
+          "zero_pct": 0.0,
+          "consumption_tier": "Very High"
+        },
+        {
+          "lcl_id": "MAC002213",
+          "tariff_type": "Std",
+          "measurement_count": 29211,
+          "valid_kwh_count": 29210,
+          "zero_kwh_count": 0,
+          "null_kwh_count": 1,
+          "total_kwh": 34142.605,
+          "mean_kwh": 1.168867,
+          "stddev_kwh": 0.767677,
+          "min_kwh": 0.212,
+          "max_kwh": 6.283,
+          "active_days": 611,
+          "first_measured_at": "2012-06-27T11:30:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 0.6568,
+          "zero_pct": 0.0,
+          "consumption_tier": "Very High"
+        },
+        {
+          "lcl_id": "MAC002872",
+          "tariff_type": "Std",
+          "measurement_count": 31461,
+          "valid_kwh_count": 31460,
+          "zero_kwh_count": 0,
+          "null_kwh_count": 1,
+          "total_kwh": 34053.193,
+          "mean_kwh": 1.082428,
+          "stddev_kwh": 0.817843,
+          "min_kwh": 0.023,
+          "max_kwh": 4.876,
+          "active_days": 659,
+          "first_measured_at": "2012-05-11T13:00:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 0.7556,
+          "zero_pct": 0.0,
+          "consumption_tier": "Very High"
+        },
+        {
+          "lcl_id": "MAC002849",
+          "tariff_type": "Std",
+          "measurement_count": 31513,
+          "valid_kwh_count": 31512,
+          "zero_kwh_count": 2,
+          "null_kwh_count": 1,
+          "total_kwh": 33655.879,
+          "mean_kwh": 1.068034,
+          "stddev_kwh": 0.864658,
+          "min_kwh": 0.0,
+          "max_kwh": 7.923,
+          "active_days": 659,
+          "first_measured_at": "2012-05-11T11:00:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 0.8096,
+          "zero_pct": 0.0063,
+          "consumption_tier": "Very High"
+        }
+      ],
+      "lowest_15_active_meters": [
+        {
+          "lcl_id": "MAC004067",
+          "tariff_type": "Std",
+          "measurement_count": 31166,
+          "valid_kwh_count": 31165,
+          "zero_kwh_count": 31165,
+          "null_kwh_count": 1,
+          "total_kwh": 0.0,
+          "mean_kwh": 0.0,
+          "stddev_kwh": 0.0,
+          "min_kwh": 0.0,
+          "max_kwh": 0.0,
+          "active_days": 652,
+          "first_measured_at": "2012-05-18T11:30:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": null,
+          "zero_pct": 100.0,
+          "consumption_tier": "Low"
+        },
+        {
+          "lcl_id": "MAC002594",
+          "tariff_type": "Std",
+          "measurement_count": 28676,
+          "valid_kwh_count": 28675,
+          "zero_kwh_count": 28640,
+          "null_kwh_count": 1,
+          "total_kwh": 1.283,
+          "mean_kwh": 4.5e-05,
+          "stddev_kwh": 0.001494,
+          "min_kwh": 0.0,
+          "max_kwh": 0.067,
+          "active_days": 599,
+          "first_measured_at": "2012-07-10T11:00:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 33.2,
+          "zero_pct": 99.8779,
+          "consumption_tier": "Low"
+        },
+        {
+          "lcl_id": "MAC000197",
+          "tariff_type": "Std",
+          "measurement_count": 39459,
+          "valid_kwh_count": 39458,
+          "zero_kwh_count": 39323,
+          "null_kwh_count": 1,
+          "total_kwh": 16.801,
+          "mean_kwh": 0.000426,
+          "stddev_kwh": 0.015635,
+          "min_kwh": 0.0,
+          "max_kwh": 1.123,
+          "active_days": 824,
+          "first_measured_at": "2011-11-28T14:00:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 36.7019,
+          "zero_pct": 99.6579,
+          "consumption_tier": "Low"
+        },
+        {
+          "lcl_id": "MAC001309",
+          "tariff_type": "Std",
+          "measurement_count": 31328,
+          "valid_kwh_count": 31327,
+          "zero_kwh_count": 30487,
+          "null_kwh_count": 1,
+          "total_kwh": 21.857,
+          "mean_kwh": 0.000698,
+          "stddev_kwh": 0.007094,
+          "min_kwh": 0.0,
+          "max_kwh": 0.414,
+          "active_days": 655,
+          "first_measured_at": "2012-05-15T08:30:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 10.1633,
+          "zero_pct": 97.3186,
+          "consumption_tier": "Low"
+        },
+        {
+          "lcl_id": "MAC000037",
+          "tariff_type": "Std",
+          "measurement_count": 39038,
+          "valid_kwh_count": 39037,
+          "zero_kwh_count": 38744,
+          "null_kwh_count": 1,
+          "total_kwh": 65.303,
+          "mean_kwh": 0.001673,
+          "stddev_kwh": 0.032761,
+          "min_kwh": 0.0,
+          "max_kwh": 0.992,
+          "active_days": 815,
+          "first_measured_at": "2011-12-07T17:00:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 19.5822,
+          "zero_pct": 99.2494,
+          "consumption_tier": "Low"
+        },
+        {
+          "lcl_id": "MAC004672",
+          "tariff_type": "Std",
+          "measurement_count": 28529,
+          "valid_kwh_count": 28528,
+          "zero_kwh_count": 26085,
+          "null_kwh_count": 1,
+          "total_kwh": 106.687,
+          "mean_kwh": 0.00374,
+          "stddev_kwh": 0.014758,
+          "min_kwh": 0.0,
+          "max_kwh": 0.171,
+          "active_days": 597,
+          "first_measured_at": "2012-07-12T14:30:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 3.946,
+          "zero_pct": 91.4365,
+          "consumption_tier": "Low"
+        },
+        {
+          "lcl_id": "MAC002388",
+          "tariff_type": "Std",
+          "measurement_count": 31996,
+          "valid_kwh_count": 31995,
+          "zero_kwh_count": 6494,
+          "null_kwh_count": 1,
+          "total_kwh": 182.255,
+          "mean_kwh": 0.005696,
+          "stddev_kwh": 0.005345,
+          "min_kwh": 0.0,
+          "max_kwh": 0.438,
+          "active_days": 670,
+          "first_measured_at": "2012-04-30T09:30:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 0.9384,
+          "zero_pct": 20.2969,
+          "consumption_tier": "Low"
+        },
+        {
+          "lcl_id": "MAC002564",
+          "tariff_type": "Std",
+          "measurement_count": 28728,
+          "valid_kwh_count": 28727,
+          "zero_kwh_count": 18819,
+          "null_kwh_count": 1,
+          "total_kwh": 240.591,
+          "mean_kwh": 0.008375,
+          "stddev_kwh": 0.015327,
+          "min_kwh": 0.0,
+          "max_kwh": 0.452,
+          "active_days": 600,
+          "first_measured_at": "2012-07-09T14:00:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 1.8301,
+          "zero_pct": 65.5098,
+          "consumption_tier": "Low"
+        },
+        {
+          "lcl_id": "MAC001976",
+          "tariff_type": "ToU",
+          "measurement_count": 29889,
+          "valid_kwh_count": 29888,
+          "zero_kwh_count": 23509,
+          "null_kwh_count": 1,
+          "total_kwh": 320.305,
+          "mean_kwh": 0.010717,
+          "stddev_kwh": 0.064055,
+          "min_kwh": 0.0,
+          "max_kwh": 2.751,
+          "active_days": 626,
+          "first_measured_at": "2012-06-12T09:00:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 5.977,
+          "zero_pct": 78.657,
+          "consumption_tier": "Low"
+        },
+        {
+          "lcl_id": "MAC003156",
+          "tariff_type": "ToU",
+          "measurement_count": 16968,
+          "valid_kwh_count": 16967,
+          "zero_kwh_count": 16239,
+          "null_kwh_count": 1,
+          "total_kwh": 183.036,
+          "mean_kwh": 0.010788,
+          "stddev_kwh": 0.079459,
+          "min_kwh": 0.0,
+          "max_kwh": 2.035,
+          "active_days": 355,
+          "first_measured_at": "2012-07-14T14:00:00",
+          "last_measured_at": "2013-07-03T01:00:00",
+          "cv_variability": 7.3655,
+          "zero_pct": 95.7093,
+          "consumption_tier": "Low"
+        },
+        {
+          "lcl_id": "MAC000408",
+          "tariff_type": "ToU",
+          "measurement_count": 34012,
+          "valid_kwh_count": 34011,
+          "zero_kwh_count": 5661,
+          "null_kwh_count": 1,
+          "total_kwh": 366.977,
+          "mean_kwh": 0.01079,
+          "stddev_kwh": 0.008531,
+          "min_kwh": 0.0,
+          "max_kwh": 0.209,
+          "active_days": 710,
+          "first_measured_at": "2012-03-21T10:00:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 0.7906,
+          "zero_pct": 16.6446,
+          "consumption_tier": "Low"
+        },
+        {
+          "lcl_id": "MAC000325",
+          "tariff_type": "Std",
+          "measurement_count": 30028,
+          "valid_kwh_count": 30027,
+          "zero_kwh_count": 16836,
+          "null_kwh_count": 1,
+          "total_kwh": 334.561,
+          "mean_kwh": 0.011142,
+          "stddev_kwh": 0.02265,
+          "min_kwh": 0.0,
+          "max_kwh": 0.569,
+          "active_days": 627,
+          "first_measured_at": "2012-03-07T09:00:00",
+          "last_measured_at": "2013-11-23T01:00:00",
+          "cv_variability": 2.0328,
+          "zero_pct": 56.0695,
+          "consumption_tier": "Low"
+        },
+        {
+          "lcl_id": "MAC005069",
+          "tariff_type": "ToU",
+          "measurement_count": 30691,
+          "valid_kwh_count": 30690,
+          "zero_kwh_count": 19127,
+          "null_kwh_count": 1,
+          "total_kwh": 371.33,
+          "mean_kwh": 0.012099,
+          "stddev_kwh": 0.055586,
+          "min_kwh": 0.0,
+          "max_kwh": 1.136,
+          "active_days": 641,
+          "first_measured_at": "2012-05-29T15:00:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 4.5943,
+          "zero_pct": 62.3232,
+          "consumption_tier": "Low"
+        },
+        {
+          "lcl_id": "MAC005313",
+          "tariff_type": "Std",
+          "measurement_count": 35637,
+          "valid_kwh_count": 35636,
+          "zero_kwh_count": 24264,
+          "null_kwh_count": 1,
+          "total_kwh": 477.431,
+          "mean_kwh": 0.013397,
+          "stddev_kwh": 0.053411,
+          "min_kwh": 0.0,
+          "max_kwh": 1.46,
+          "active_days": 744,
+          "first_measured_at": "2012-02-16T12:00:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 3.9868,
+          "zero_pct": 68.0884,
+          "consumption_tier": "Low"
+        },
+        {
+          "lcl_id": "MAC005472",
+          "tariff_type": "Std",
+          "measurement_count": 32752,
+          "valid_kwh_count": 32751,
+          "zero_kwh_count": 0,
+          "null_kwh_count": 1,
+          "total_kwh": 500.041,
+          "mean_kwh": 0.015268,
+          "stddev_kwh": 0.021159,
+          "min_kwh": 0.005,
+          "max_kwh": 0.674,
+          "active_days": 684,
+          "first_measured_at": "2012-04-16T12:00:00",
+          "last_measured_at": "2014-02-28T00:00:00",
+          "cv_variability": 1.3858,
+          "zero_pct": 0.0,
+          "consumption_tier": "Low"
+        }
+      ],
+      "parquet_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed\\phase3\\meter_profiles.parquet"
+    },
+    "temporal_and_seasonal": {
+      "daily_parquet_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed\\phase3\\daily_consumption_summary.parquet",
+      "daily_row_count": 1658,
+      "seasonal_summary": [
+        {
+          "season": "Autumn",
+          "tariff_type": "Std",
+          "record_count": 36295374,
+          "total_kwh": 7667494.54,
+          "mean_kwh": 0.211253
+        },
+        {
+          "season": "Autumn",
+          "tariff_type": "ToU",
+          "record_count": 9199897,
+          "total_kwh": 1800245.68,
+          "mean_kwh": 0.195681
+        },
+        {
+          "season": "Spring",
+          "tariff_type": "Std",
+          "record_count": 25569854,
+          "total_kwh": 5535658.0,
+          "mean_kwh": 0.216492
+        },
+        {
+          "season": "Spring",
+          "tariff_type": "ToU",
+          "record_count": 6340991,
+          "total_kwh": 1261264.14,
+          "mean_kwh": 0.198906
+        },
+        {
+          "season": "Summer",
+          "tariff_type": "Std",
+          "record_count": 34291607,
+          "total_kwh": 5936404.75,
+          "mean_kwh": 0.173115
+        },
+        {
+          "season": "Summer",
+          "tariff_type": "ToU",
+          "record_count": 8687399,
+          "total_kwh": 1401006.18,
+          "mean_kwh": 0.161269
+        },
+        {
+          "season": "Winter",
+          "tariff_type": "Std",
+          "record_count": 37899653,
+          "total_kwh": 9693883.73,
+          "mean_kwh": 0.255808
+        },
+        {
+          "season": "Winter",
+          "tariff_type": "ToU",
+          "record_count": 9532246,
+          "total_kwh": 2243866.28,
+          "mean_kwh": 0.235425
+        }
+      ],
+      "hourly_seasonal_row_count": 384
+    },
+    "tariff_elasticity_2013": {
+      "comparison_rows": [
+        {
+          "tariff_period": "High",
+          "tariff_type": "Std",
+          "record_count": 3335609,
+          "distinct_meters": 4411,
+          "total_kwh": 860402.23,
+          "mean_kwh": 0.257945,
+          "stddev_kwh": 0.339223
+        },
+        {
+          "tariff_period": "High",
+          "tariff_type": "ToU",
+          "record_count": 849851,
+          "distinct_meters": 1117,
+          "total_kwh": 191732.41,
+          "mean_kwh": 0.225607,
+          "stddev_kwh": 0.293696
+        },
+        {
+          "tariff_period": "Low",
+          "tariff_type": "Std",
+          "record_count": 7016376,
+          "distinct_meters": 4411,
+          "total_kwh": 1517625.26,
+          "mean_kwh": 0.216298,
+          "stddev_kwh": 0.317965
+        },
+        {
+          "tariff_period": "Low",
+          "tariff_type": "ToU",
+          "record_count": 1787739,
+          "distinct_meters": 1117,
+          "total_kwh": 373580.21,
+          "mean_kwh": 0.208968,
+          "stddev_kwh": 0.294983
+        },
+        {
+          "tariff_period": "Normal",
+          "tariff_type": "Std",
+          "record_count": 63792795,
+          "distinct_meters": 4411,
+          "total_kwh": 13522667.0,
+          "mean_kwh": 0.211978,
+          "stddev_kwh": 0.299001
+        },
+        {
+          "tariff_period": "Normal",
+          "tariff_type": "ToU",
+          "record_count": 16241847,
+          "distinct_meters": 1117,
+          "total_kwh": 3149731.51,
+          "mean_kwh": 0.193927,
+          "stddev_kwh": 0.264093
+        }
+      ],
+      "tou_vs_std_pct_deltas": [
+        {
+          "tariff_period": "High",
+          "std_mean_kwh": 0.257945,
+          "tou_mean_kwh": 0.225607,
+          "tou_vs_std_pct_diff": -12.54
+        },
+        {
+          "tariff_period": "Low",
+          "std_mean_kwh": 0.216298,
+          "tou_mean_kwh": 0.208968,
+          "tou_vs_std_pct_diff": -3.39
+        },
+        {
+          "tariff_period": "Normal",
+          "std_mean_kwh": 0.211978,
+          "tou_mean_kwh": 0.193927,
+          "tou_vs_std_pct_diff": -8.52
+        }
+      ],
+      "acorn_note": "Les attributs Acorn et Acorn_grouped sont absents des 168 CSV sources ; la segmentation repose sur les niveaux de consommation (quartiles) et le type tarifaire (Std/ToU)."
+    }
+  },
+  "anomaly_detection": {
+    "statistical_point_anomalies": {
+      "zscore_threshold": 4.0,
+      "min_kwh_filter": 1.5,
+      "total_flagged_events": 449752,
+      "affected_meters_count": 4250,
+      "max_z_score": 72.282,
+      "max_flagged_kwh": 10.761,
+      "top_10_alerts": [
+        {
+          "lcl_id": "MAC001349",
+          "tariff_type": "Std",
+          "measured_at": "2012-08-06T15:30:00",
+          "kwh_hh": 1.832,
+          "meter_mean_kwh": 0.02885,
+          "meter_stddev_kwh": 0.024946,
+          "z_score": 72.282,
+          "year": 2012,
+          "month": 8
+        },
+        {
+          "lcl_id": "MAC001349",
+          "tariff_type": "Std",
+          "measured_at": "2012-08-06T16:00:00",
+          "kwh_hh": 1.608,
+          "meter_mean_kwh": 0.02885,
+          "meter_stddev_kwh": 0.024946,
+          "z_score": 63.303,
+          "year": 2012,
+          "month": 8
+        },
+        {
+          "lcl_id": "MAC001785",
+          "tariff_type": "Std",
+          "measured_at": "2013-05-03T01:30:00",
+          "kwh_hh": 8.2849998,
+          "meter_mean_kwh": 0.155287,
+          "meter_stddev_kwh": 0.157911,
+          "z_score": 51.483,
+          "year": 2013,
+          "month": 5
+        },
+        {
+          "lcl_id": "MAC004199",
+          "tariff_type": "Std",
+          "measured_at": "2014-01-24T14:30:00",
+          "kwh_hh": 4.4180002,
+          "meter_mean_kwh": 0.080851,
+          "meter_stddev_kwh": 0.096284,
+          "z_score": 45.045,
+          "year": 2014,
+          "month": 1
+        },
+        {
+          "lcl_id": "MAC000233",
+          "tariff_type": "Std",
+          "measured_at": "2011-12-18T14:30:00",
+          "kwh_hh": 3.1370001,
+          "meter_mean_kwh": 0.057015,
+          "meter_stddev_kwh": 0.069768,
+          "z_score": 44.146,
+          "year": 2011,
+          "month": 12
+        },
+        {
+          "lcl_id": "MAC001976",
+          "tariff_type": "ToU",
+          "measured_at": "2014-02-11T22:30:00",
+          "kwh_hh": 2.7509999,
+          "meter_mean_kwh": 0.010717,
+          "meter_stddev_kwh": 0.064055,
+          "z_score": 42.78,
+          "year": 2014,
+          "month": 2
+        },
+        {
+          "lcl_id": "MAC000130",
+          "tariff_type": "Std",
+          "measured_at": "2011-12-22T20:30:00",
+          "kwh_hh": 2.9679999,
+          "meter_mean_kwh": 0.078252,
+          "meter_stddev_kwh": 0.06918,
+          "z_score": 41.771,
+          "year": 2011,
+          "month": 12
+        },
+        {
+          "lcl_id": "MAC002545",
+          "tariff_type": "Std",
+          "measured_at": "2012-09-06T07:30:00",
+          "kwh_hh": 1.614,
+          "meter_mean_kwh": 0.057946,
+          "meter_stddev_kwh": 0.038343,
+          "z_score": 40.582,
+          "year": 2012,
+          "month": 9
+        },
+        {
+          "lcl_id": "MAC002545",
+          "tariff_type": "Std",
+          "measured_at": "2012-09-06T07:00:00",
+          "kwh_hh": 1.6109999,
+          "meter_mean_kwh": 0.057946,
+          "meter_stddev_kwh": 0.038343,
+          "z_score": 40.504,
+          "year": 2012,
+          "month": 9
+        },
+        {
+          "lcl_id": "MAC001976",
+          "tariff_type": "ToU",
+          "measured_at": "2014-02-11T23:00:00",
+          "kwh_hh": 2.487,
+          "meter_mean_kwh": 0.010717,
+          "meter_stddev_kwh": 0.064055,
+          "z_score": 38.659,
+          "year": 2014,
+          "month": 2
+        }
+      ],
+      "alerts_csv_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\reports\\phase3\\anomaly_alerts_top500.csv",
+      "interpretation": "Signal statistique à examiner (Z-score >= 4.0 et kwh_hh >= 1.5) ; ne constitue pas automatiquement une panne ou une fraude."
+    },
+    "mllib_kmeans_clustering": {
+      "k": 4,
+      "clustered_meter_count": 5559,
+      "silhouette_score": 0.2547,
+      "p95_centroid_distance_threshold": 7.0206,
+      "profile_outlier_count": 279,
+      "cluster_summary": [
+        {
+          "cluster_id": 0,
+          "meter_count": 1844,
+          "tou_meters": 390,
+          "avg_mean_kwh": 0.2113,
+          "avg_cv": 1.121,
+          "avg_centroid_distance": 3.6832
+        },
+        {
+          "cluster_id": 1,
+          "meter_count": 1916,
+          "tou_meters": 412,
+          "avg_mean_kwh": 0.2016,
+          "avg_cv": 1.1461,
+          "avg_centroid_distance": 3.3332
+        },
+        {
+          "cluster_id": 2,
+          "meter_count": 1741,
+          "tou_meters": 318,
+          "avg_mean_kwh": 0.2205,
+          "avg_cv": 0.9519,
+          "avg_centroid_distance": 3.2045
+        },
+        {
+          "cluster_id": 3,
+          "meter_count": 58,
+          "tou_meters": 2,
+          "avg_mean_kwh": 0.4145,
+          "avg_cv": 1.8162,
+          "avg_centroid_distance": 7.5352
+        }
+      ],
+      "top_profile_outliers": [
+        {
+          "lcl_id": "MAC000037",
+          "tariff_type": "Std",
+          "cluster_id": 0,
+          "mean_kwh": 0.001673,
+          "cv_variability": 19.5822,
+          "centroid_distance": 33.7517
+        },
+        {
+          "lcl_id": "MAC003465",
+          "tariff_type": "Std",
+          "cluster_id": 2,
+          "mean_kwh": 0.078623,
+          "cv_variability": 2.3122,
+          "centroid_distance": 27.337
+        },
+        {
+          "lcl_id": "MAC000991",
+          "tariff_type": "ToU",
+          "cluster_id": 0,
+          "mean_kwh": 0.102007,
+          "cv_variability": 2.2642,
+          "centroid_distance": 24.2628
+        },
+        {
+          "lcl_id": "MAC005130",
+          "tariff_type": "Std",
+          "cluster_id": 1,
+          "mean_kwh": 0.117143,
+          "cv_variability": 2.1668,
+          "centroid_distance": 20.1797
+        },
+        {
+          "lcl_id": "MAC001286",
+          "tariff_type": "Std",
+          "cluster_id": 0,
+          "mean_kwh": 0.256452,
+          "cv_variability": 2.1214,
+          "centroid_distance": 20.0468
+        },
+        {
+          "lcl_id": "MAC001245",
+          "tariff_type": "ToU",
+          "cluster_id": 1,
+          "mean_kwh": 0.217172,
+          "cv_variability": 2.1277,
+          "centroid_distance": 18.9554
+        },
+        {
+          "lcl_id": "MAC000635",
+          "tariff_type": "ToU",
+          "cluster_id": 2,
+          "mean_kwh": 0.19065,
+          "cv_variability": 1.6365,
+          "centroid_distance": 16.8912
+        },
+        {
+          "lcl_id": "MAC003742",
+          "tariff_type": "Std",
+          "cluster_id": 0,
+          "mean_kwh": 0.103239,
+          "cv_variability": 1.8117,
+          "centroid_distance": 16.7858
+        },
+        {
+          "lcl_id": "MAC000025",
+          "tariff_type": "Std",
+          "cluster_id": 0,
+          "mean_kwh": 0.099371,
+          "cv_variability": 2.2849,
+          "centroid_distance": 16.4794
+        },
+        {
+          "lcl_id": "MAC005485",
+          "tariff_type": "Std",
+          "cluster_id": 2,
+          "mean_kwh": 0.143998,
+          "cv_variability": 2.067,
+          "centroid_distance": 16.3733
+        }
+      ],
+      "model_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed\\phase3\\models\\kmeans_meter_profiles",
+      "clusters_parquet_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed\\phase3\\meter_clusters_mllib.parquet"
+    }
+  },
+  "forecasting": {
+    "target": "mean_kwh (hourly average per half-hour reading by tariff_type)",
+    "split_date_utc": "2013-11-01 00:00:00",
+    "train_rows": 33194,
+    "test_rows": 5714,
+    "models_compared": [
+      {
+        "model_name": "RandomForestRegressor",
+        "rmse_kwh": 0.010333,
+        "mae_kwh": 0.007607,
+        "r2_score": 0.98318
+      },
+      {
+        "model_name": "GBTRegressor",
+        "rmse_kwh": 0.009707,
+        "mae_kwh": 0.007147,
+        "r2_score": 0.98515
+      }
+    ],
+    "best_model": "GBTRegressor",
+    "feature_importances": [
+      {
+        "feature": "lag_24h",
+        "importance": 0.75445
+      },
+      {
+        "feature": "lag_1h",
+        "importance": 0.08879
+      },
+      {
+        "feature": "lag_168h",
+        "importance": 0.03836
+      },
+      {
+        "feature": "sin_hour",
+        "importance": 0.02071
+      },
+      {
+        "feature": "cos_hour",
+        "importance": 0.01794
+      },
+      {
+        "feature": "day_of_week",
+        "importance": 0.01737
+      },
+      {
+        "feature": "hour_of_day",
+        "importance": 0.01428
+      },
+      {
+        "feature": "rolling_mean_24h",
+        "importance": 0.0128
+      },
+      {
+        "feature": "lag_2h",
+        "importance": 0.01226
+      },
+      {
+        "feature": "month",
+        "importance": 0.00826
+      },
+      {
+        "feature": "active_meters",
+        "importance": 0.00763
+      },
+      {
+        "feature": "is_weekend",
+        "importance": 0.00576
+      },
+      {
+        "feature": "tariff_idx",
+        "importance": 0.00138
+      }
+    ],
+    "model_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed\\phase3\\models\\best_consumption_forecaster",
+    "predictions_csv_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\reports\\phase3\\forecast_test_predictions.csv"
+  },
+  "graph_analytics": {
+    "engine": "GraphFrames 0.8.3 (Spark 3.5 / Scala 2.12, backed by GraphX)",
+    "vertex_count": 240,
+    "directed_edge_count": 1534,
+    "undirected_pair_count": 767,
+    "similarity_threshold": 0.975,
+    "connected_components_count": 22,
+    "lpa_communities_count": 43,
+    "cross_tariff_std_tou_pairs": 383,
+    "top_10_pagerank_meters": [
+      {
+        "id": "MAC000021",
+        "tariff_type": "Std",
+        "cluster_id": 2,
+        "mean_kwh": 0.4689,
+        "cv_variability": 0.4879,
+        "peak_hour": 20,
+        "pagerank": 2.22604,
+        "degree": 32,
+        "connected_component": 0,
+        "lpa_community": 463856467970
+      },
+      {
+        "id": "MAC000247",
+        "tariff_type": "ToU",
+        "cluster_id": 0,
+        "mean_kwh": 0.232,
+        "cv_variability": 0.9005,
+        "peak_hour": 19,
+        "pagerank": 2.1309,
+        "degree": 30,
+        "connected_component": 0,
+        "lpa_community": 429496729601
+      },
+      {
+        "id": "MAC000179",
+        "tariff_type": "Std",
+        "cluster_id": 1,
+        "mean_kwh": 0.1565,
+        "cv_variability": 0.9363,
+        "peak_hour": 19,
+        "pagerank": 2.08486,
+        "degree": 32,
+        "connected_component": 0,
+        "lpa_community": 489626271747
+      },
+      {
+        "id": "MAC004509",
+        "tariff_type": "ToU",
+        "cluster_id": 0,
+        "mean_kwh": 0.2281,
+        "cv_variability": 0.9968,
+        "peak_hour": 19,
+        "pagerank": 2.05909,
+        "degree": 30,
+        "connected_component": 0,
+        "lpa_community": 489626271747
+      },
+      {
+        "id": "MAC000088",
+        "tariff_type": "ToU",
+        "cluster_id": 0,
+        "mean_kwh": 0.3321,
+        "cv_variability": 0.7054,
+        "peak_hour": 19,
+        "pagerank": 2.0008,
+        "degree": 30,
+        "connected_component": 0,
+        "lpa_community": 429496729601
+      },
+      {
+        "id": "MAC000181",
+        "tariff_type": "Std",
+        "cluster_id": 0,
+        "mean_kwh": 0.2347,
+        "cv_variability": 1.2477,
+        "peak_hour": 17,
+        "pagerank": 1.98208,
+        "degree": 28,
+        "connected_component": 0,
+        "lpa_community": 429496729601
+      },
+      {
+        "id": "MAC004917",
+        "tariff_type": "ToU",
+        "cluster_id": 0,
+        "mean_kwh": 0.3026,
+        "cv_variability": 0.7019,
+        "peak_hour": 18,
+        "pagerank": 1.9805,
+        "degree": 28,
+        "connected_component": 0,
+        "lpa_community": 429496729601
+      },
+      {
+        "id": "MAC000145",
+        "tariff_type": "Std",
+        "cluster_id": 1,
+        "mean_kwh": 0.2611,
+        "cv_variability": 0.8637,
+        "peak_hour": 20,
+        "pagerank": 1.97077,
+        "degree": 30,
+        "connected_component": 0,
+        "lpa_community": 498216206339
+      },
+      {
+        "id": "MAC000041",
+        "tariff_type": "Std",
+        "cluster_id": 1,
+        "mean_kwh": 0.1757,
+        "cv_variability": 1.0854,
+        "peak_hour": 20,
+        "pagerank": 1.93144,
+        "degree": 28,
+        "connected_component": 0,
+        "lpa_community": 489626271747
+      },
+      {
+        "id": "MAC000124",
+        "tariff_type": "ToU",
+        "cluster_id": 2,
+        "mean_kwh": 0.2289,
+        "cv_variability": 0.6036,
+        "peak_hour": 20,
+        "pagerank": 1.84866,
+        "degree": 28,
+        "connected_component": 0,
+        "lpa_community": 326417514497
+      }
+    ],
+    "community_summary": [
+      {
+        "lpa_community": 489626271747,
+        "node_count": 44,
+        "tou_nodes": 25,
+        "avg_mean_kwh": 0.1734
+      },
+      {
+        "lpa_community": 429496729601,
+        "node_count": 42,
+        "tou_nodes": 21,
+        "avg_mean_kwh": 0.2315
+      },
+      {
+        "lpa_community": 472446402560,
+        "node_count": 19,
+        "tou_nodes": 10,
+        "avg_mean_kwh": 0.2035
+      },
+      {
+        "lpa_community": 481036337153,
+        "node_count": 18,
+        "tou_nodes": 6,
+        "avg_mean_kwh": 0.2557
+      },
+      {
+        "lpa_community": 326417514497,
+        "node_count": 14,
+        "tou_nodes": 7,
+        "avg_mean_kwh": 0.2045
+      },
+      {
+        "lpa_community": 455266533378,
+        "node_count": 13,
+        "tou_nodes": 7,
+        "avg_mean_kwh": 0.1478
+      },
+      {
+        "lpa_community": 463856467970,
+        "node_count": 12,
+        "tou_nodes": 5,
+        "avg_mean_kwh": 0.3405
+      },
+      {
+        "lpa_community": 180388626435,
+        "node_count": 11,
+        "tou_nodes": 7,
+        "avg_mean_kwh": 0.2316
+      },
+      {
+        "lpa_community": 438086664195,
+        "node_count": 8,
+        "tou_nodes": 4,
+        "avg_mean_kwh": 0.2405
+      },
+      {
+        "lpa_community": 137438953475,
+        "node_count": 8,
+        "tou_nodes": 5,
+        "avg_mean_kwh": 0.2163
+      }
+    ],
+    "nodes_parquet_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed\\phase3\\graph_nodes.parquet",
+    "edges_parquet_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed\\phase3\\graph_edges.parquet"
+  },
+  "streaming_simulation": {
+    "executed_at_utc": "2026-12-24T18:54:02.686219+00:00",
+    "replay_setup": {
+      "replay_date": "2013-01-15",
+      "meter_count": 120,
+      "total_replay_rows": 5759,
+      "batch_count": 12,
+      "batch_files": [
+        "replay_batch_00.csv",
+        "replay_batch_01.csv",
+        "replay_batch_02.csv",
+        "replay_batch_03.csv",
+        "replay_batch_04.csv",
+        "replay_batch_05.csv",
+        "replay_batch_06.csv",
+        "replay_batch_07.csv",
+        "replay_batch_08.csv",
+        "replay_batch_09.csv",
+        "replay_batch_10.csv",
+        "replay_batch_11.csv"
+      ],
+      "input_dir": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed\\phase3\\streaming_replay_input"
+    },
+    "trigger_mode": "availableNow (maxFilesPerTrigger=1)",
+    "batches_executed": 12,
+    "total_events_processed": 5759,
+    "total_streaming_kwh": 1761.402,
+    "high_usage_alert_threshold_kwh": 2.0,
+    "total_high_usage_alerts": 65,
+    "window_count": 48,
+    "batch_progress": [
+      {
+        "batchId": 0,
+        "numInputRows": 480,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 16.90200359167576
+      },
+      {
+        "batchId": 1,
+        "numInputRows": 480,
+        "inputRowsPerSecond": 16.880604888341832,
+        "processedRowsPerSecond": 21.885828925770564
+      },
+      {
+        "batchId": 2,
+        "numInputRows": 480,
+        "inputRowsPerSecond": 21.884831076460127,
+        "processedRowsPerSecond": 23.129186141762638
+      },
+      {
+        "batchId": 3,
+        "numInputRows": 480,
+        "inputRowsPerSecond": 23.12807169702226,
+        "processedRowsPerSecond": 21.35706340378198
+      },
+      {
+        "batchId": 4,
+        "numInputRows": 480,
+        "inputRowsPerSecond": 21.355163055567914,
+        "processedRowsPerSecond": 21.110964507190925
+      },
+      {
+        "batchId": 5,
+        "numInputRows": 480,
+        "inputRowsPerSecond": 21.110036062978274,
+        "processedRowsPerSecond": 19.226147560682527
+      },
+      {
+        "batchId": 6,
+        "numInputRows": 480,
+        "inputRowsPerSecond": 19.225377498297753,
+        "processedRowsPerSecond": 21.382751247327157
+      },
+      {
+        "batchId": 7,
+        "numInputRows": 480,
+        "inputRowsPerSecond": 21.37989399135896,
+        "processedRowsPerSecond": 20.53827392922853
+      },
+      {
+        "batchId": 8,
+        "numInputRows": 480,
+        "inputRowsPerSecond": 20.537395173712135,
+        "processedRowsPerSecond": 24.006001500375092
+      },
+      {
+        "batchId": 9,
+        "numInputRows": 479,
+        "inputRowsPerSecond": 23.95598899724931,
+        "processedRowsPerSecond": 18.62653600871053
+      },
+      {
+        "batchId": 10,
+        "numInputRows": 480,
+        "inputRowsPerSecond": 18.663970759779144,
+        "processedRowsPerSecond": 20.151133501259444
+      },
+      {
+        "batchId": 11,
+        "numInputRows": 480,
+        "inputRowsPerSecond": 20.150287561395405,
+        "processedRowsPerSecond": 17.242618004166964
+      }
+    ],
+    "sample_windows": [
+      {
+        "window_start": "2013-01-15T02:00:00",
+        "window_end": "2013-01-15T03:00:00",
+        "tariff_type": "Std",
+        "event_count": 200,
+        "total_kwh": 68.77,
+        "mean_kwh": 0.34385,
+        "max_kwh": 4.625,
+        "high_usage_alerts": 6
+      },
+      {
+        "window_start": "2013-01-15T02:00:00",
+        "window_end": "2013-01-15T03:00:00",
+        "tariff_type": "ToU",
+        "event_count": 40,
+        "total_kwh": 8.856,
+        "mean_kwh": 0.2214,
+        "max_kwh": 1.239,
+        "high_usage_alerts": 0
+      },
+      {
+        "window_start": "2013-01-15T03:00:00",
+        "window_end": "2013-01-15T04:00:00",
+        "tariff_type": "Std",
+        "event_count": 200,
+        "total_kwh": 60.43,
+        "mean_kwh": 0.30215,
+        "max_kwh": 4.208,
+        "high_usage_alerts": 6
+      },
+      {
+        "window_start": "2013-01-15T03:00:00",
+        "window_end": "2013-01-15T04:00:00",
+        "tariff_type": "ToU",
+        "event_count": 40,
+        "total_kwh": 6.803,
+        "mean_kwh": 0.170075,
+        "max_kwh": 1.171,
+        "high_usage_alerts": 0
+      },
+      {
+        "window_start": "2013-01-15T04:00:00",
+        "window_end": "2013-01-15T05:00:00",
+        "tariff_type": "Std",
+        "event_count": 200,
+        "total_kwh": 48.058,
+        "mean_kwh": 0.24029,
+        "max_kwh": 3.937,
+        "high_usage_alerts": 6
+      },
+      {
+        "window_start": "2013-01-15T04:00:00",
+        "window_end": "2013-01-15T05:00:00",
+        "tariff_type": "ToU",
+        "event_count": 40,
+        "total_kwh": 4.746,
+        "mean_kwh": 0.11865,
+        "max_kwh": 0.329,
+        "high_usage_alerts": 0
+      },
+      {
+        "window_start": "2013-01-15T05:00:00",
+        "window_end": "2013-01-15T06:00:00",
+        "tariff_type": "Std",
+        "event_count": 200,
+        "total_kwh": 42.032,
+        "mean_kwh": 0.21016,
+        "max_kwh": 3.563,
+        "high_usage_alerts": 3
+      },
+      {
+        "window_start": "2013-01-15T05:00:00",
+        "window_end": "2013-01-15T06:00:00",
+        "tariff_type": "ToU",
+        "event_count": 40,
+        "total_kwh": 4.573,
+        "mean_kwh": 0.114325,
+        "max_kwh": 0.321,
+        "high_usage_alerts": 0
+      },
+      {
+        "window_start": "2013-01-15T06:00:00",
+        "window_end": "2013-01-15T07:00:00",
+        "tariff_type": "Std",
+        "event_count": 200,
+        "total_kwh": 37.412,
+        "mean_kwh": 0.18706,
+        "max_kwh": 2.355,
+        "high_usage_alerts": 3
+      },
+      {
+        "window_start": "2013-01-15T06:00:00",
+        "window_end": "2013-01-15T07:00:00",
+        "tariff_type": "ToU",
+        "event_count": 40,
+        "total_kwh": 4.301,
+        "mean_kwh": 0.107525,
+        "max_kwh": 0.376,
+        "high_usage_alerts": 0
+      }
+    ],
+    "output_parquet_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed\\phase3\\streaming_output\\windowed_aggregates.parquet"
+  },
+  "generated_figures": [
+    "C:\\Users\\user\\Desktop\\EnergyPulse\\reports\\phase3\\figures\\phase3_seasonal_hourly_profiles.png",
+    "C:\\Users\\user\\Desktop\\EnergyPulse\\reports\\phase3\\figures\\phase3_forecast_actual_vs_pred.png",
+    "C:\\Users\\user\\Desktop\\EnergyPulse\\reports\\phase3\\figures\\phase3_mllib_clusters.png",
+    "C:\\Users\\user\\Desktop\\EnergyPulse\\reports\\phase3\\figures\\phase3_streaming_windows.png"
+  ],
+  "timings_seconds": {
+    "advanced_energy_seconds": 263.23,
+    "anomaly_detection_seconds": 609.55,
+    "forecasting_seconds": 1758.63,
+    "graph_analytics_seconds": 316.24,
+    "streaming_seconds": 290.56,
+    "total_seconds": 3250.71
+  },
+  "disk_after": {
+    "checked_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed",
+    "total_bytes": 218004189184,
+    "used_bytes": 207160508416,
+    "free_bytes": 10843680768,
+    "free_gb": 10.1
+  }
+}

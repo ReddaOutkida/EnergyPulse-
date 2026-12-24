@@ -1,0 +1,77 @@
+{
+  "target": "mean_kwh (hourly average per half-hour reading by tariff_type)",
+  "split_date_utc": "2013-11-01 00:00:00",
+  "train_rows": 33194,
+  "test_rows": 5714,
+  "models_compared": [
+    {
+      "model_name": "RandomForestRegressor",
+      "rmse_kwh": 0.010333,
+      "mae_kwh": 0.007607,
+      "r2_score": 0.98318
+    },
+    {
+      "model_name": "GBTRegressor",
+      "rmse_kwh": 0.009707,
+      "mae_kwh": 0.007147,
+      "r2_score": 0.98515
+    }
+  ],
+  "best_model": "GBTRegressor",
+  "feature_importances": [
+    {
+      "feature": "lag_24h",
+      "importance": 0.75445
+    },
+    {
+      "feature": "lag_1h",
+      "importance": 0.08879
+    },
+    {
+      "feature": "lag_168h",
+      "importance": 0.03836
+    },
+    {
+      "feature": "sin_hour",
+      "importance": 0.02071
+    },
+    {
+      "feature": "cos_hour",
+      "importance": 0.01794
+    },
+    {
+      "feature": "day_of_week",
+      "importance": 0.01737
+    },
+    {
+      "feature": "hour_of_day",
+      "importance": 0.01428
+    },
+    {
+      "feature": "rolling_mean_24h",
+      "importance": 0.0128
+    },
+    {
+      "feature": "lag_2h",
+      "importance": 0.01226
+    },
+    {
+      "feature": "month",
+      "importance": 0.00826
+    },
+    {
+      "feature": "active_meters",
+      "importance": 0.00763
+    },
+    {
+      "feature": "is_weekend",
+      "importance": 0.00576
+    },
+    {
+      "feature": "tariff_idx",
+      "importance": 0.00138
+    }
+  ],
+  "model_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed\\phase3\\models\\best_consumption_forecaster",
+  "predictions_csv_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\reports\\phase3\\forecast_test_predictions.csv"
+}

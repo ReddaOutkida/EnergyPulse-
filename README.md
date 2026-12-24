@@ -1,9 +1,9 @@
-# EnergyPulse — Traitement Distribué Big Data (Phases 1 & 2)
+# EnergyPulse — Plateforme Décisionnelle Big Data (Phases 1, 2 & 3)
 
 **Module académique :** Processus Décisionnel Big Data — EMSI Marrakech (2026–2027)  
 **Encadrante :** Pr. BENHADDI Meriem  
-**Réalisé par :** ETTAOUSSI Nouhaila & OUTKIDA Redda & STEVEN Kabre  
-**Branche active :** `feature/rdd-spark-database` (basée sur `feature/phase-2-spark`)  
+**Réalisé par :** ETTAOUSSI Nouhaila & OUTKIDA Redda  
+**Branche active :** `feature/phase-3-advanced-analytics` (basée sur `feature/rdd-spark-database` et `feature/phase-2-spark`)  
 
 ---
 
@@ -59,24 +59,39 @@ EnergyPulse/
 │   │   ├── data_quality.py         # Validation des types, manquants et doublons
 │   │   ├── prepare_data.py         # Schémas cibles Spark et échantillons standardisés
 │   │   └── utils.py                # Journalisation, hachage et utilitaires JSON/fichiers
-│   └── spark_processing/           # Phase 2 : traitement distribué Apache Spark
+│   ├── spark_processing/           # Phase 2 : traitement distribué Apache Spark
+│   │   ├── __init__.py
+│   │   ├── config.py               # Paramètres Spark locaux, chemins Parquet et Hive/Derby
+│   │   ├── spark_session.py        # Découverte SPARK_HOME/JAVA_HOME et SparkSession UTC/Hive
+│   │   ├── schemas.py              # Conversion des contrats JSON en StructType PySpark
+│   │   ├── ingestion.py            # Ingestion CSV, validation, déduplication et Parquet
+│   │   ├── tariffs.py              # Parquet Tariffs 2013 et enrichissement ToU 2013
+│   │   ├── analytics.py            # Requêtes Spark SQL et graphiques exploratoires
+│   │   ├── rdd_analytics.py        # Traitement distribué par RDD (map, filter, flatMap, reduceByKey)
+│   │   ├── database.py             # Création et vérification de la base Spark SQL 'energypulse'
+│   │   └── pipeline.py             # Orchestration CLI complète de la Phase 2
+│   └── phase3_analytics/           # Phase 3 : MLlib, GraphFrames, Streaming & Décisionnel
 │       ├── __init__.py
-│       ├── config.py               # Paramètres Spark locaux, chemins Parquet et Hive/Derby
-│       ├── spark_session.py        # Découverte SPARK_HOME/JAVA_HOME et SparkSession UTC/Hive
-│       ├── schemas.py              # Conversion des contrats JSON en StructType PySpark
-│       ├── ingestion.py            # Ingestion CSV, validation, déduplication et Parquet
-│       ├── tariffs.py              # Parquet Tariffs 2013 et enrichissement ToU 2013
-│       ├── analytics.py            # Requêtes Spark SQL et graphiques exploratoires
-│       ├── rdd_analytics.py        # Traitement distribué par RDD (map, filter, flatMap, reduceByKey)
-│       ├── database.py             # Création et vérification de la base Spark SQL 'energypulse'
-│       └── pipeline.py             # Orchestration CLI complète de la Phase 2
+│       ├── config.py               # Chemins Phase 3, modèles MLlib et seuils analytiques
+│       ├── advanced_energy.py      # Profils compteurs (5 566), saisons & élasticité ToU 2013
+│       ├── anomaly_detection.py    # Z-score statistique + Clustering Spark MLlib KMeans
+│       ├── forecasting.py          # Prévision horaire Spark MLlib (RandomForest vs GBT)
+│       ├── graph_analytics.py      # Graphe de similarité GraphFrames (PageRank, CC, LPA, Motifs)
+│       ├── streaming_sim.py        # Simulation temps réel Spark Structured Streaming
+│       └── pipeline.py             # Orchestration Phase 3, figures et rapport Markdown
+├── app/
+│   └── streamlit_app.py            # Tableau de bord décisionnel interactif (Streamlit + Plotly)
+├── scripts/
+│   └── verify_database.py          # Vérification en lecture seule de la base 'energypulse'
 ├── reports/
 │   ├── data_quality/               # Rapports Phase 1 (JSON/Markdown, CSV, graphiques)
-│   └── spark_processing/           # Rapports Phase 2 (Spark SQL, base 'energypulse', graphiques)
+│   ├── spark_processing/           # Rapports Phase 2 (Spark SQL, base 'energypulse', captures)
+│   └── phase3/                     # Rapports Phase 3, figures, captures Streamlit et LaTeX/PDF
 ├── tests/
 │   ├── test_data_ingestion.py      # Tests Phase 1 (pytest)
 │   ├── test_spark_processing.py    # Tests Phase 2 Parquet & Spark SQL (pytest)
-│   └── test_rdd_and_database.py    # Tests Spark RDD et persistance base 'energypulse' (pytest)
+│   ├── test_rdd_and_database.py    # Tests Spark RDD et persistance base 'energypulse' (pytest)
+│   └── test_phase3_analytics.py    # Tests Phase 3 MLlib, GraphFrames, Streaming & UI (pytest)
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -237,13 +252,30 @@ La Phase 2 réutilise directement l'installation locale existante sans réinstal
   - Correspondance : **`18 879 437`** appariées (`99,999974 %`) ; **`5`** mesures `NULL` hors grille horaire (`:33:01`, `:23:02`, `:54:31`, `:24:09`) conservées via *left join* comme `UNMATCHED`.
   - Consommation `ToU` 2013 par période tarifaire : `Normal` (`84,7832 %`, moy. `0,193927 kWh`), `Low` (`10,0559 %`, moy. `0,208968 kWh`), `High` (`5,161 %`, moy. `0,225607 kWh`).
 
-## 10. Limites et feuille de route Phase 3
+## 10. Phase 3 — Analyses Avancées, MLlib, GraphFrames, Streaming & Streamlit (`feature/phase-3-advanced-analytics`)
 
-- **Limites actuelles :**
-  - Absence des attributs socio-économiques `Acorn` / `Acorn_grouped` dans les 168 CSV fournis (nécessitant soit l'ajout ultérieur d'un fichier de métadonnées foyers, soit l'adaptation des analyses de profils de la section 3.1.5).
-  - Les modèles MLlib, le traitement en streaming et le tableau de bord Streamlit sont réservés à la Phase 3.
-- **Feuille de route Phase 3 (planifiée, non implémentée) :** voir [docs/phase3_roadmap.md](docs/phase3_roadmap.md) :
-  1. Analyses énergétiques avancées (par compteur, temporelles et élasticité tarifaire `ToU` vs `Std`).
-  2. Détection d'anomalies et prédiction de la consommation avec **Spark MLlib**.
-  3. Simulation de flux temps réel par rejeu historique avec **Spark Structured Streaming**.
-  4. Tableau de bord décisionnel interactif sous **Streamlit**.
+### 10.1 Exécution du pipeline Phase 3 et du tableau de bord
+
+```powershell
+# Exécuter le pipeline complet Phase 3 (analyses avancées, MLlib, GraphFrames, Streaming)
+.\.venv\Scripts\python.exe -m src.phase3_analytics.pipeline
+
+# Lancer l'application décisionnelle interactive Streamlit
+.\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
+
+# Vérifier la base persistante 'energypulse' en lecture seule
+.\.venv\Scripts\python.exe scripts/verify_database.py
+
+# Exécuter les tests Phase 3
+.\.venv\Scripts\python.exe -m pytest -v tests/test_phase3_analytics.py
+```
+
+### 10.2 Résultats réels obtenus en Phase 3
+
+- **Analyses avancées (`advanced_energy.py`) :** `5 566` compteurs profilés (`Q25 = 0,112134`, `Médiane = 0,173580`, `Q75 = 0,267137 kWh/30 min`), `1 658` agrégats journaliers et décomposition saisonnière complète (Hiver `0,2558 kWh` vs Été `0,1731 kWh` sur `Std`).
+- **Élasticité tarifaire 2013 (`ToU` vs `Std`) :** réduction de **`-12,54 %`** sur la tranche `High` (`0,225607` vs `0,257945 kWh`), **`-8,52 %`** sur `Normal`, et **`-3,39 %`** sur `Low`.
+- **Détection d'anomalies (`anomaly_detection.py`) :** `449 752` événements ponctuels (`Z-score >= 4,0` et `kwh >= 1,5`) sur `4 250` compteurs (signal à examiner) ; clustering Spark MLlib `KMeans` (`k=4`, `5 559` compteurs, `Silhouette = 0,2547`, `279` profils atypiques `> P95`).
+- **Prévision horaire Spark MLlib (`forecasting.py`) :** séparation chronologique stricte `< 2013-11-01` (`33 194 h`) / `>= 2013-11-01` (`5 714 h`) ; **`GBTRegressor`** retenu (`RMSE = 0,009707`, `MAE = 0,007147`, **`R² = 0,98515`**) devant `RandomForestRegressor` (`R² = 0,98318`).
+- **Analyse de graphe (`graph_analytics.py` — `GraphFrames 0.8.3`) :** `240` nœuds (`120 Std` + `120 ToU`), `1 534` arêtes orientées (`767` paires, similarité cosinus `>= 0,975`), `22` composantes connexes, `43` communautés LPA, `383` paires comportementales inter-tarifs `Std ↔ ToU`, top PageRank `MAC000021` (`2,22604`).
+- **Simulation temps réel (`streaming_sim.py` — Spark Structured Streaming) :** rejeu de `2013-01-15` en `12` micro-lots CSV (`5 759` événements, `48` fenêtres 1h, `65` alertes `>= 2,0 kWh`).
+- **Tableau de bord & rapport final :** [app/streamlit_app.py](app/streamlit_app.py) (7 onglets interactifs), captures réelles dans [reports/phase3/screenshots/](reports/phase3/screenshots/), et rapport LaTeX/PDF dans [reports/phase3/EnergyPulse_Phase3_Rapport.tex](reports/phase3/EnergyPulse_Phase3_Rapport.tex).

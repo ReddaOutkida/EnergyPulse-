@@ -21,6 +21,10 @@ data/.spark_tmp/
 *.parquet
 *.xlsx
 *.xls
+*.jar
+*.aux
+*.out
+*.toc
 
 # OS & Editor files
 .DS_Store

@@ -1,0 +1,196 @@
+{
+  "engine": "GraphFrames 0.8.3 (Spark 3.5 / Scala 2.12, backed by GraphX)",
+  "vertex_count": 240,
+  "directed_edge_count": 1534,
+  "undirected_pair_count": 767,
+  "similarity_threshold": 0.975,
+  "connected_components_count": 22,
+  "lpa_communities_count": 43,
+  "cross_tariff_std_tou_pairs": 383,
+  "top_10_pagerank_meters": [
+    {
+      "id": "MAC000021",
+      "tariff_type": "Std",
+      "cluster_id": 2,
+      "mean_kwh": 0.4689,
+      "cv_variability": 0.4879,
+      "peak_hour": 20,
+      "pagerank": 2.22604,
+      "degree": 32,
+      "connected_component": 0,
+      "lpa_community": 463856467970
+    },
+    {
+      "id": "MAC000247",
+      "tariff_type": "ToU",
+      "cluster_id": 0,
+      "mean_kwh": 0.232,
+      "cv_variability": 0.9005,
+      "peak_hour": 19,
+      "pagerank": 2.1309,
+      "degree": 30,
+      "connected_component": 0,
+      "lpa_community": 429496729601
+    },
+    {
+      "id": "MAC000179",
+      "tariff_type": "Std",
+      "cluster_id": 1,
+      "mean_kwh": 0.1565,
+      "cv_variability": 0.9363,
+      "peak_hour": 19,
+      "pagerank": 2.08486,
+      "degree": 32,
+      "connected_component": 0,
+      "lpa_community": 489626271747
+    },
+    {
+      "id": "MAC004509",
+      "tariff_type": "ToU",
+      "cluster_id": 0,
+      "mean_kwh": 0.2281,
+      "cv_variability": 0.9968,
+      "peak_hour": 19,
+      "pagerank": 2.05909,
+      "degree": 30,
+      "connected_component": 0,
+      "lpa_community": 489626271747
+    },
+    {
+      "id": "MAC000088",
+      "tariff_type": "ToU",
+      "cluster_id": 0,
+      "mean_kwh": 0.3321,
+      "cv_variability": 0.7054,
+      "peak_hour": 19,
+      "pagerank": 2.0008,
+      "degree": 30,
+      "connected_component": 0,
+      "lpa_community": 429496729601
+    },
+    {
+      "id": "MAC000181",
+      "tariff_type": "Std",
+      "cluster_id": 0,
+      "mean_kwh": 0.2347,
+      "cv_variability": 1.2477,
+      "peak_hour": 17,
+      "pagerank": 1.98208,
+      "degree": 28,
+      "connected_component": 0,
+      "lpa_community": 429496729601
+    },
+    {
+      "id": "MAC004917",
+      "tariff_type": "ToU",
+      "cluster_id": 0,
+      "mean_kwh": 0.3026,
+      "cv_variability": 0.7019,
+      "peak_hour": 18,
+      "pagerank": 1.9805,
+      "degree": 28,
+      "connected_component": 0,
+      "lpa_community": 429496729601
+    },
+    {
+      "id": "MAC000145",
+      "tariff_type": "Std",
+      "cluster_id": 1,
+      "mean_kwh": 0.2611,
+      "cv_variability": 0.8637,
+      "peak_hour": 20,
+      "pagerank": 1.97077,
+      "degree": 30,
+      "connected_component": 0,
+      "lpa_community": 498216206339
+    },
+    {
+      "id": "MAC000041",
+      "tariff_type": "Std",
+      "cluster_id": 1,
+      "mean_kwh": 0.1757,
+      "cv_variability": 1.0854,
+      "peak_hour": 20,
+      "pagerank": 1.93144,
+      "degree": 28,
+      "connected_component": 0,
+      "lpa_community": 489626271747
+    },
+    {
+      "id": "MAC000124",
+      "tariff_type": "ToU",
+      "cluster_id": 2,
+      "mean_kwh": 0.2289,
+      "cv_variability": 0.6036,
+      "peak_hour": 20,
+      "pagerank": 1.84866,
+      "degree": 28,
+      "connected_component": 0,
+      "lpa_community": 326417514497
+    }
+  ],
+  "community_summary": [
+    {
+      "lpa_community": 489626271747,
+      "node_count": 44,
+      "tou_nodes": 25,
+      "avg_mean_kwh": 0.1734
+    },
+    {
+      "lpa_community": 429496729601,
+      "node_count": 42,
+      "tou_nodes": 21,
+      "avg_mean_kwh": 0.2315
+    },
+    {
+      "lpa_community": 472446402560,
+      "node_count": 19,
+      "tou_nodes": 10,
+      "avg_mean_kwh": 0.2035
+    },
+    {
+      "lpa_community": 481036337153,
+      "node_count": 18,
+      "tou_nodes": 6,
+      "avg_mean_kwh": 0.2557
+    },
+    {
+      "lpa_community": 326417514497,
+      "node_count": 14,
+      "tou_nodes": 7,
+      "avg_mean_kwh": 0.2045
+    },
+    {
+      "lpa_community": 455266533378,
+      "node_count": 13,
+      "tou_nodes": 7,
+      "avg_mean_kwh": 0.1478
+    },
+    {
+      "lpa_community": 463856467970,
+      "node_count": 12,
+      "tou_nodes": 5,
+      "avg_mean_kwh": 0.3405
+    },
+    {
+      "lpa_community": 180388626435,
+      "node_count": 11,
+      "tou_nodes": 7,
+      "avg_mean_kwh": 0.2316
+    },
+    {
+      "lpa_community": 438086664195,
+      "node_count": 8,
+      "tou_nodes": 4,
+      "avg_mean_kwh": 0.2405
+    },
+    {
+      "lpa_community": 137438953475,
+      "node_count": 8,
+      "tou_nodes": 5,
+      "avg_mean_kwh": 0.2163
+    }
+  ],
+  "nodes_parquet_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed\\phase3\\graph_nodes.parquet",
+  "edges_parquet_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed\\phase3\\graph_edges.parquet"
+}

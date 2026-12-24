@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+
+% -------------------------------------------------
+% Encodage, langue et typographie
+% -------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% -------------------------------------------------
+% Mise en page
+% -------------------------------------------------
+\usepackage[a4paper,top=2.0cm,bottom=2.0cm,left=2.0cm,right=2.0cm,headheight=14pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.08}
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% -------------------------------------------------
+% Tableaux, couleurs, figures et TikZ
+% -------------------------------------------------
+\usepackage[table]{xcolor}
+\definecolor{emsiBlue}{RGB}{42,76,105}
+\definecolor{lightBlue}{RGB}{235,241,246}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+% -------------------------------------------------
+% En-têtes, pieds de page et titres
+% -------------------------------------------------
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{tt}
+\newcommand{\codepath}[1]{\nolinkurl{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Processus Décisionnel Big Data — EMSI Marrakech}
+\fancyhead[R]{\small EnergyPulse — Rapport Phase 2}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{emsiBlue}}
+  {\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{emsiBlue}}
+  {\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+
+\setlist[itemize]{label=--,leftmargin=0.8cm,itemsep=1.5pt,topsep=2pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% =================================================
+% EN-TÊTE ACADÉMIQUE COMPACT
+% =================================================
+\begin{center}
+  {\small\bfseries ÉCOLE MAROCAINE DES SCIENCES DE L'INGÉNIEUR — EMSI MARRAKECH}\\[0.15cm]
+  {\small Module : Processus Décisionnel Big Data \quad|\quad Année universitaire : 2026--2027}\\[0.3cm]
+  \rule{\textwidth}{0.7pt}\\[0.25cm]
+  {\LARGE\bfseries\color{emsiBlue} ENERGYPULSE — RAPPORT DE PHASE 2}\\[0.15cm]
+  {\normalsize Traitement distribué avec Apache Spark, Spark RDD, Spark SQL et Base persistante}\\[0.2cm]
+  \rule{\textwidth}{0.7pt}\\[0.25cm]
+  {\small \textbf{Réalisé par :} ETTAOUSSI Nouhaila \& OUTKIDA Redda \qquad \textbf{Encadré par :} Pr. BENHADDI Meriem}
+\end{center}
+
+\vspace{0.15cm}
+
+% =================================================
+% 1. CONTEXTE ET ENVIRONNEMENT SPARK
+% =================================================
+\section{Objectif de la Phase 2 et environnement technique}
+
+Suite à la Phase 1 (extraction et contrôle qualité par morceaux des 168 fichiers CSV du jeu \textit{Low Carbon London} et du classeur \texttt{Tariffs.xlsx}), la \textbf{Phase 2} met en \oe uvre le traitement distribué de bout en bout sous \textbf{Apache Spark} : ingestion à grande échelle, validation de schéma, déduplication globale, stockage colonnaire \textbf{Parquet}, enrichissement tarifaire 2013, requêtes analytiques \textbf{Spark SQL}, traitements \textbf{Spark RDD} et création d'une \textbf{base de données persistante} \texttt{energypulse}.
+
+L'installation locale existante a été vérifiée et réutilisée sans réinstallation :
+\begin{itemize}
+  \item \textbf{Moteur distribué :} Apache Spark \texttt{3.5.8} (\texttt{local[*]}), Scala \texttt{2.12.18}, OpenJDK \texttt{11.0.0.2}, Hadoop Windows \texttt{3.2.0} (\texttt{winutils.exe}).
+  \item \textbf{Environnement Python (\texttt{.venv}) :} Python \texttt{3.11.14} lié à \texttt{SPARK\_HOME}, résolvant l'incompatibilité des \textit{workers} Python constatée sous Python 3.13 (\texttt{WinError 10038}).
+  \item \textbf{Paramétrage Spark :} \texttt{spark.driver.memory=2g}, \texttt{spark.sql.shuffle.partitions=128}, compression Parquet \texttt{snappy}, \texttt{Adaptive Query Execution} activée et fuseau horaire fixé à \texttt{UTC} pour préserver exactement l'alignement temporel sur les tranches de 30 minutes.
+\end{itemize}
+
+% =================================================
+% 2. ARCHITECTURE DU PIPELINE DISTRIBUÉ
+% =================================================
+\section{Pipeline d'ingestion, déduplication et stockage Parquet}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.45cm and 0.4cm,
+  box/.style={rectangle,rounded corners=3pt,draw=emsiBlue,fill=lightBlue,
+              font=\scriptsize,align=center,minimum height=0.75cm,text width=3.1cm},
+  arrow/.style={-{Latex[length=2mm]},thick,color=emsiBlue}
+]
+  \node[box] (csv) {168 CSV bruts\\(7,96 Go / 167,93 M lignes)};
+  \node[box,right=of csv] (clean) {Validation \& typage\\(\texttt{StructType} Phase 1)};
+  \node[box,right=of clean] (dedup) {Déduplication globale\\(\texttt{lcl\_id, measured\_at})};
+  \node[box,right=of dedup] (pq) {Parquet Snappy\\(\texttt{year, month}) : 566 Mo};
+
+  \node[box,below=0.55cm of clean] (tar) {\texttt{Tariffs.xlsx} 2013\\(17 520 tranches 30 min)};
+  \node[box,below=0.55cm of dedup] (join) {Broadcast Left Join\\(\texttt{year=2013 \& ToU})};
+  \node[box,below=0.55cm of pq] (db) {Base \texttt{energypulse}\\(Spark SQL \& RDD)};
+
+  \draw[arrow] (csv) -- (clean);
+  \draw[arrow] (clean) -- (dedup);
+  \draw[arrow] (dedup) -- (pq);
+  \draw[arrow] (pq.south) -- ++(0,-0.25) -| (join.north);
+  \draw[arrow] (tar) -- (join);
+  \draw[arrow] (join) -- (db);
+  \draw[arrow] (pq) -- (db);
+\end{tikzpicture}
+\caption{Chaîne de traitement distribuée implémentée en Phase 2 (\texttt{src/spark\_processing/}).}
+\end{figure}
+
+Les règles issues des contrats de schéma Phase 1 ont été appliquées de façon déterministe : suppression des espaces superflus, conversion des chaînes \texttt{'Null'} en \texttt{NULL}, conservation explicite des zéros légitimes (\texttt{0.0 kWh}), et routage éventuel des lignes invalides vers une zone de quarantaine.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Bilan quantitatif du pipeline Spark sur les 168 fichiers CSV (durée totale : 1 041,79 s)}
+\begin{tabularx}{\textwidth}{|Y|r|}
+\hline
+\rowcolor{lightBlue}
+\textbf{Indicateur mesuré} & \textbf{Valeur réelle observée} \\
+\hline
+Lignes brutes lues (\texttt{168} fichiers CSV, \texttt{7,96 Go}) & 167 932 474 \\
+\hline
+Enregistrements rejetés en quarantaine / clés conflictuelles & 0 / 0 \\
+\hline
+Doublons supprimés sur la clé \texttt{(lcl\_id, measured\_at)} & 115 453 (0,06875\,\%) \\
+\hline
+Enregistrements uniques écrits en Parquet (\texttt{5 566} compteurs) & \textbf{167 817 021} \\
+\hline
+Valeurs manquantes (\texttt{NULL}) / zéros légitimes conservés (\texttt{0.0 kWh}) & 5 560 / 2 001 552 \\
+\hline
+Volume \texttt{consumption\_parquet} (28 partitions \texttt{year/month}) & \textbf{566,17 Mo} (compression $\approx 14{,}4\times$) \\
+\hline
+Mesures \texttt{ToU} 2013 enrichies (\texttt{61,62 Mo}, 12 partitions \texttt{month}) & 18 879 442 (1 117 compteurs) \\
+\hline
+Correspondance avec \texttt{Tariffs.xlsx} (hors 5 relevés \texttt{NULL} hors grille) & 18 879 437 (\textbf{99,999974\,\%}) \\
+\hline
+\end{tabularx}
+\end{table}
+
+% =================================================
+% 3. ANALYSES SPARK SQL ET VISUALISATIONS
+% =================================================
+\section{Analyses Spark SQL et résultats principaux}
+
+Sur les \textbf{167 817 021} mesures dédupliquées (du \texttt{2011-11-23} au \texttt{2014-02-28}), les requêtes Spark SQL (\texttt{analytics.py}) donnent une consommation cumulée de \textbf{35 539 823,31 kWh}, pour une moyenne de \textbf{0,211784 kWh/30 min} (écart-type : \texttt{0,297246 kWh}, médiane : \texttt{0,117 kWh}, P95 : \texttt{0,747 kWh}, max : \texttt{10,761 kWh}). En 2013, les compteurs à tarification dynamique \texttt{ToU} affichent une consommation moyenne inférieure aux compteurs \texttt{Std} (\textbf{0,196777 kWh} contre \textbf{0,214455 kWh}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/monthly_consumption_trend.png}
+  \caption{Évolution mensuelle de la consommation totale (GWh) calculée via Spark SQL sur les 28 partitions.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/tou_2013_tariff_periods.png}
+    \caption{Consommation \texttt{ToU} 2013 par période tarifaire (\texttt{High} : 5,16\,\%, \texttt{Low} : 10,06\,\%, \texttt{Normal} : 84,78\,\%).}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/tou_2013_hourly_profile.png}
+    \caption{Profil horaire moyen selon la période tarifaire \texttt{ToU} 2013 (pic vespéral entre 18h et 20h).}
+  \end{minipage}
+\end{figure}
+
+% =================================================
+% 4. SPARK RDD ET BASE DE DONNÉES PERSISTANTE
+% =================================================
+\section{Spark RDD et base de données persistante \texttt{energypulse}}
+
+\subsection{Traitement distribué par Spark RDD}
+
+Afin d'illustrer les mécanismes bas niveau de Spark sans sérialiser inutilement 167,8 millions de lignes vers Python, le module \codepath{rdd_analytics.py} (et le notebook \codepath{notebooks/03_rdd_processing.ipynb}) traite une tranche représentative issue de \codepath{energypulse.consumption} (janvier 2013, \codepath{lcl_id <= 'MAC000030'} : \textbf{42 381} mesures sur \textbf{29} compteurs, dont \textbf{2 008} zéros légitimes) :
+\begin{itemize}
+  \item \textbf{Transformations :} \texttt{map} (projection en tuples), \texttt{filter} (exclusion des \texttt{NULL}), \texttt{flatMap} (émission de \textbf{84 762} paires \texttt{METER:} et \texttt{TARIFF:}), \texttt{reduceByKey} et \texttt{mapValues} (total, effectif et moyenne par compteur).
+  \item \textbf{Actions et validation :} \texttt{count}, \texttt{take(5)} et \texttt{collect} uniquement sur les agrégats finaux, avec un écart maximal de \textbf{0,00000000 kWh} par rapport à \codepath{DataFrame.groupBy("lcl_id")}.
+\end{itemize}
+
+\subsection{Base de données Spark SQL persistante \texttt{energypulse}}
+
+Un catalogue persistant Hive/Derby (\texttt{enableHiveSupport()}, stocké dans \codepath{data/processed/spark_metastore_db}, module \codepath{src/spark_processing/database.py}) expose trois \textbf{tables externes Parquet} sans aucune duplication de fichiers :
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Tables externes enregistrées dans la base persistante \texttt{energypulse}}
+\begin{tabularx}{\textwidth}{|l|l|l|Y|}
+\hline
+\rowcolor{lightBlue}
+\textbf{Table SQL} & \textbf{Type} & \textbf{Partitionnement} & \textbf{Emplacement Parquet sous-jacent} \\
+\hline
+\codepath{energypulse.consumption} & \texttt{EXTERNAL} & \texttt{(year, month)} (28) & \codepath{data/processed/consumption_parquet} \\
+\hline
+\codepath{energypulse.tariffs_2013} & \texttt{EXTERNAL} & Non partitionnée & \codepath{data/processed/tariffs_2013_parquet} \\
+\hline
+\codepath{energypulse.consumption_tou_2013} & \texttt{EXTERNAL} & \texttt{(month)} (12) & \codepath{data/processed/consumption_2013_tou_enriched_parquet} \\
+\hline
+\end{tabularx}
+\end{table}
+
+La persistance du catalogue et des 28 + 12 partitions (via \texttt{MSCK REPAIR TABLE}) a été validée dans une nouvelle \texttt{SparkSession} indépendante (\codepath{spark_database_manifest.json}).
+
+% =================================================
+% 5. VALIDATION ET PERSPECTIVES (PHASE 3)
+% =================================================
+\section{Validation automatisée et suite du projet (Phase 3)}
+
+L'ensemble des livrables a été validé avant synchronisation sur le dépôt GitHub personnel :
+\begin{itemize}
+  \item \textbf{Tests automatisés (\texttt{pytest -v}) :} \textbf{17/17 tests réussis} en 159,64\,s (8 tests Phase 1 dans \codepath{test_data_ingestion.py}, 6 tests Parquet/Spark SQL dans \codepath{test_spark_processing.py}, 3 tests RDD/persistance inter-sessions dans \codepath{test_rdd_and_database.py}).
+  \item \textbf{Notebooks exécutés :} \codepath{notebooks/02_spark_processing.ipynb} et \codepath{notebooks/03_rdd_processing.ipynb}.
+  \item \textbf{Prochaine étape (Phase 3 — feuille de route dans \codepath{docs/phase3_roadmap.md}) :} détection d'anomalies et prévision (\textbf{Spark MLlib}), rejeu de flux simulé (\textbf{Spark Structured Streaming}), analyse en graphe (\textbf{GraphX/GraphFrames}) et tableau de bord interactif (\textbf{Streamlit}).
+\end{itemize}
+
+\end{document}

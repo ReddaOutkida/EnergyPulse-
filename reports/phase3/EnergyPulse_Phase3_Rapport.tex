@@ -1,0 +1,330 @@
+\documentclass[11pt,a4paper]{article}
+
+% -------------------------------------------------
+% Encodage, langue et typographie
+% -------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+
+% -------------------------------------------------
+% Mise en page
+% -------------------------------------------------
+\usepackage[a4paper,top=2.1cm,bottom=2.1cm,left=2.0cm,right=2.0cm,headheight=14pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.10}
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% -------------------------------------------------
+% Tableaux, couleurs, figures et TikZ
+% -------------------------------------------------
+\usepackage[table]{xcolor}
+\definecolor{emsiBlue}{RGB}{42,76,105}
+\definecolor{lightBlue}{RGB}{235,241,246}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+% -------------------------------------------------
+% En-têtes, pieds de page et titres
+% -------------------------------------------------
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{tt}
+\newcommand{\codepath}[1]{\nolinkurl{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Processus Décisionnel Big Data — EMSI Marrakech}
+\fancyhead[R]{\small EnergyPulse — Rapport Final Phase 3}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{emsiBlue}}
+  {\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{emsiBlue}}
+  {\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\setlist[itemize]{label=--,leftmargin=0.8cm,itemsep=1.5pt,topsep=2pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% =================================================
+% PAGE DE GARDE COMPACTE
+% =================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.6cm}
+{\Large\bfseries ÉCOLE MAROCAINE DES SCIENCES DE L'INGÉNIEUR}\\[0.2cm]
+{\large EMSI -- Marrakech}\\[0.25cm]
+{\normalsize Module : Processus Décisionnel Big Data \quad|\quad Année universitaire : 2026--2027}
+
+\vspace{1.3cm}
+\rule{\textwidth}{0.8pt}\\[0.35cm]
+{\Huge\bfseries\color{emsiBlue} ENERGYPULSE}\\[0.35cm]
+{\Large Phase 3 (Finale) : Analyses Avancées, Spark MLlib, GraphFrames,\\
+Structured Streaming et Tableau de Bord Décisionnel}
+\\[0.3cm]
+\rule{\textwidth}{0.8pt}
+
+\vspace{1.4cm}
+\begin{minipage}{0.82\textwidth}
+\begin{flushleft}
+\textbf{Réalisé par :}\\[0.15cm]
+-- ETTAOUSSI Nouhaila\\
+-- OUTKIDA Redda
+\end{flushleft}
+\vspace{0.6cm}
+\begin{flushleft}
+\textbf{Encadré par :}\\[0.15cm]
+Pr. BENHADDI Meriem
+\end{flushleft}
+\end{minipage}
+
+\vspace{1.2cm}
+\begin{tikzpicture}[
+  node distance=0.45cm and 0.35cm,
+  box/.style={rectangle,rounded corners=3pt,draw=emsiBlue,fill=lightBlue,
+              font=\scriptsize,align=center,minimum height=0.8cm,text width=3.3cm},
+  arrow/.style={-{Latex[length=2mm]},thick,color=emsiBlue}
+]
+  \node[box] (p1) {\textbf{Phase 1 (Ingestion)}\\168 CSV + \texttt{Tariffs.xlsx}\\167,93 M lignes};
+  \node[box,right=of p1] (p2) {\textbf{Phase 2 (Spark SQL/RDD)}\\Parquet 566 Mo + Base\\\texttt{energypulse} (167,82 M)};
+  \node[box,right=of p2] (p3) {\textbf{Phase 3 (Intelligence)}\\MLlib + GraphFrames\\Streaming + Streamlit};
+  \draw[arrow] (p1) -- (p2);
+  \draw[arrow] (p2) -- (p3);
+\end{tikzpicture}
+
+\vfill
+{\small Dépôt GitHub : \url{https://github.com/ReddaOutkida/EnergyPulse-.git}}
+\end{center}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% =================================================
+% 1. ARCHITECTURE GLOBALE PHASE 3
+% =================================================
+\section{Architecture globale et intégration sur les Phases 1 et 2}
+
+La \textbf{Phase 3} finalise l'application décisionnelle \textbf{EnergyPulse} en s'appuyant directement sur les artefacts validés des Phases 1 et 2 : les données dédupliquées au format Parquet partitionné par \texttt{(year, month)} (\codepath{data/processed/consumption_parquet}, \textbf{167 817 021} mesures sur \textbf{5 566} compteurs), la table tarifaire 2013 (\codepath{tariffs_2013_parquet}) et la base Spark SQL persistante \texttt{energypulse}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.55cm and 0.45cm,
+  src/.style={rectangle,rounded corners=3pt,draw=emsiBlue,fill=lightBlue,
+              font=\scriptsize,align=center,minimum height=0.75cm,text width=3.2cm},
+  mod/.style={rectangle,rounded corners=3pt,draw=emsiBlue,fill=white,
+              font=\scriptsize,align=center,minimum height=0.8cm,text width=3.3cm},
+  arrow/.style={-{Latex[length=2mm]},thick,color=emsiBlue}
+]
+  \node[src] (pq) {Parquet Phase 2 \& Base \texttt{energypulse}\\(167,82 M mesures, 5 566 compteurs)};
+  \node[mod,below left=0.8cm and 1.8cm of pq] (adv) {\textbf{Analyses avancées}\\Profils, Saisons, Élasticité 2013};
+  \node[mod,below=0.8cm of pq] (ml) {\textbf{Spark MLlib}\\KMeans + Z-score\\RF \& GBT Prévision};
+  \node[mod,below right=0.8cm and 1.8cm of pq] (gs) {\textbf{GraphFrames \& Streaming}\\PageRank, LPA, Motifs\\Rejeu temps réel 1h};
+  \node[src,below=1.0cm of ml,text width=10.5cm] (ui) {\textbf{Application Décisionnelle Interactive — Streamlit + Plotly} (\codepath{app/streamlit_app.py})\\7 onglets : Vue globale, Compteurs, Tarifs 2013, Anomalies, Prévisions, Graphe, Streaming};
+
+  \draw[arrow] (pq) -- (adv);
+  \draw[arrow] (pq) -- (ml);
+  \draw[arrow] (pq) -- (gs);
+  \draw[arrow] (adv) |- (ui);
+  \draw[arrow] (ml) -- (ui);
+  \draw[arrow] (gs) |- (ui);
+\end{tikzpicture}
+\caption{Architecture modulaire complète de la Phase 3 (\codepath{src/phase3_analytics/} et \codepath{app/}).}
+\end{figure}
+
+L'environnement technique existant a été intégralement réutilisé sans réinstallation : Apache Spark \texttt{3.5.8}, Java OpenJDK \texttt{11.0.0.2}, Hadoop Windows \texttt{3.2.0}, Python \texttt{3.11.14} (\texttt{.venv}), enrichis uniquement par \texttt{streamlit==1.69.0}, \texttt{plotly==7.3.0} et l'archive \codepath{graphframes-0.8.3-spark3.5-s_2.12.jar}.
+
+% =================================================
+% 2. ANALYSES ÉNERGÉTIQUES AVANCÉES (F03-F07)
+% =================================================
+\section{Analyses énergétiques avancées et élasticité tarifaire (F03--F07)}
+
+Le module \codepath{src/phase3_analytics/advanced_energy.py} calcule les profils complets des \textbf{5 566} compteurs, la décomposition saisonnière et l'élasticité tarifaire 2013 :
+
+\begin{itemize}
+  \item \textbf{Segmentation des compteurs (F04, F06) :} les attributs socio-économiques \texttt{Acorn} étant absents des 168 CSV sources, les compteurs sont segmentés selon leurs quartiles de consommation moyenne (\texttt{Q25 = 0,112134}, \texttt{Médiane = 0,173580}, \texttt{Q75 = 0,267137 kWh/30 min}), leur régularité (coefficient de variation $\sigma/\mu$) et leur type tarifaire (\texttt{Std} vs \texttt{ToU}).
+  \item \textbf{Effet saisonnier (F05) :} la demande hivernale est nettement supérieure à l'été, avec une moyenne de \textbf{0,255808 kWh} (\texttt{Std}) et \textbf{0,235425 kWh} (\texttt{ToU}) en hiver contre \textbf{0,173115 kWh} (\texttt{Std}) et \textbf{0,161269 kWh} (\texttt{ToU}) en été.
+  \item \textbf{Élasticité au signal prix 2013 (F07) :} en comparant \texttt{ToU} et \texttt{Std} sur les tranches exactes de \texttt{Tariffs.xlsx} en 2013, les foyers \texttt{ToU} réduisent particulièrement leur demande durant les pics tarifaires \texttt{High} (\textbf{$-12{,}54\,\%$}).
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Comparaison de la consommation moyenne 2013 (\texttt{ToU} vs témoin \texttt{Std}) selon la période tarifaire}
+\begin{tabularx}{\textwidth}{|Y|r|r|r|r|}
+\hline
+\rowcolor{lightBlue}
+\textbf{Période 2013} & \textbf{Moy. \texttt{Std}} & \textbf{Moy. \texttt{ToU}} & \textbf{Écart \texttt{ToU}/\texttt{Std}} & \textbf{Mesures \texttt{ToU}} \\
+\hline
+\texttt{High} (pointe tarifaire) & 0,257945 & 0,225607 & \textbf{-12,54\,\%} & 849 851 \\
+\hline
+\texttt{Normal} (tarif standard) & 0,211978 & 0,193927 & \textbf{-8,52\,\%} & 16 241 847 \\
+\hline
+\texttt{Low} (heures creuses) & 0,216298 & 0,208968 & \textbf{-3,39\,\%} & 1 787 739 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/phase3_seasonal_hourly_profiles.png}
+  \caption{Profils horaires saisonniers en semaine pour les compteurs \texttt{Std} et \texttt{ToU} (167,82 M mesures).}
+\end{figure}
+
+% =================================================
+% 3. DÉTECTION D'ANOMALIES (F09)
+% =================================================
+\section{Détection des consommations atypiques (F09 — Statistiques \& MLlib)}
+
+Le module \codepath{src/phase3_analytics/anomaly_detection.py} combine deux approches complémentaires :
+\begin{enumerate}
+  \item \textbf{Détection statistique par Z-score individuel :} sur l'ensemble des 167,82 millions de mesures, chaque relevé $\ge 1{,}5\,\text{kWh}$ est comparé à la moyenne et à l'écart-type propres à son compteur ($Z \ge 4{,}0$). \textbf{449 752} événements atypiques ont été signalés sur \textbf{4 250} compteurs (Z-score maximal observé : \textbf{72,282} sur \texttt{MAC001349}). Conformément au cahier des charges, il s'agit d'un \textit{signal statistique à examiner} et non d'une preuve automatique de panne ou de fraude.
+  \item \textbf{Clustering Spark MLlib (\texttt{KMeans}, $k=4$) :} chaque compteur actif (\textbf{5 559} compteurs) est représenté par son profil journalier normalisé sur 24 heures (\texttt{VectorAssembler} $\rightarrow$ \texttt{StandardScaler} $\rightarrow$ \texttt{KMeans}). Le modèle obtient un score \textbf{Silhouette de 0,2547} ; les \textbf{279} compteurs dépassant le 95\textsuperscript{e} centile de distance au centroïde ($> 7{,}0206$) sont marqués comme profils atypiques.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/phase3_mllib_clusters.png}
+  \caption{Répartition des 5 559 compteurs dans les 4 clusters Spark MLlib \texttt{KMeans} et consommation moyenne associée.}
+\end{figure}
+
+% =================================================
+% 4. PRÉVISION DE LA CONSOMMATION (F10)
+% =================================================
+\section{Prédiction de la consommation horaire (F10 — Spark MLlib)}
+
+Le module \codepath{src/phase3_analytics/forecasting.py} agrège les données en séries horaires par type tarifaire et construit 13 variables calendaires et autorégressives strictement causales (\texttt{lag\_1h}, \texttt{lag\_2h}, \texttt{lag\_24h}, \texttt{lag\_168h}, \texttt{rolling\_mean\_24h}, encodage cyclique \texttt{sin\_hour}/\texttt{cos\_hour}, \texttt{active\_meters}, \texttt{tariff\_idx}). Une séparation chronologique stricte est appliquée au \texttt{2013-11-01 00:00:00} (\textbf{33 194} heures d'entraînement, \textbf{5 714} heures de test).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Comparaison des modèles de régression Spark MLlib sur l'ensemble de test chronologique}
+\begin{tabularx}{\textwidth}{|Y|r|r|r|}
+\hline
+\rowcolor{lightBlue}
+\textbf{Modèle Spark MLlib} & \textbf{RMSE (kWh)} & \textbf{MAE (kWh)} & \textbf{Coefficient $R^2$} \\
+\hline
+\texttt{RandomForestRegressor} (60 arbres, prof. 8) & 0,010333 & 0,007607 & 0,98318 \\
+\hline
+\texttt{GBTRegressor} (60 itérations, prof. 6) — \textbf{Retenu} & \textbf{0,009707} & \textbf{0,007147} & \textbf{0,98515} \\
+\hline
+\end{tabularx}
+\end{table}
+
+Les variables les plus influentes du modèle \texttt{GBTRegressor} sont \texttt{lag\_24h} (\textbf{75,45\,\%}), \texttt{lag\_1h} (\textbf{8,88\,\%}) et \texttt{lag\_168h} (\textbf{3,84\,\%}), confirmant la forte périodicité journalière et hebdomadaire de la demande.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/phase3_forecast_actual_vs_pred.png}
+  \caption{Comparaison entre la consommation horaire réelle et la prévision \texttt{GBTRegressor} sur 14 jours de test.}
+\end{figure}
+
+% =================================================
+% 5. GRAPHFRAMES & STRUCTURED STREAMING
+% =================================================
+\section{Analyse de graphe (\texttt{GraphFrames}) et Streaming temps réel (F11)}
+
+\subsection{Graphe de similarité comportementale (\texttt{GraphFrames})}
+
+À l'aide de \texttt{GraphFrames 0.8.3} (\codepath{src/phase3_analytics/graph_analytics.py}, s'appuyant sur Spark DataFrames et GraphX), un graphe de similarité cosinus ($\ge 0{,}975$) sur les profils horaires 24h a été construit entre \textbf{240} compteurs représentatifs (120 \texttt{Std} et 120 \texttt{ToU}) :
+\begin{itemize}
+  \item \textbf{Topologie :} \textbf{1 534} arêtes orientées (\textbf{767} paires symétriques), \textbf{22} composantes connexes (\texttt{connectedComponents}), et \textbf{43} communautés détectées par propagation d'étiquettes (\texttt{labelPropagation}).
+  \item \textbf{Centralité (\texttt{PageRank}) :} le compteur le plus central du réseau est \texttt{MAC000021} (\texttt{PageRank = 2,22604}, degré 32), suivi de \texttt{MAC000247} (\texttt{PageRank = 2,13090}, \texttt{ToU}).
+  \item \textbf{Recherche de motifs (\texttt{graph.find}) :} \textbf{383} paires comportementales inter-tarifs (\texttt{Std} $\leftrightarrow$ \texttt{ToU}) ont été identifiées.
+\end{itemize}
+
+\subsection{Simulation en flux continu (Spark Structured Streaming)}
+
+Dans \codepath{src/phase3_analytics/streaming_sim.py}, la journée historique du \texttt{2013-01-15} (120 compteurs, \textbf{5 759} mesures) a été découpée en \textbf{12 micro-lots CSV} de 2 heures puis ingérée séquentiellement via \texttt{spark.readStream} (\texttt{maxFilesPerTrigger=1}, \textit{watermark} de 30 minutes, fenêtres glissantes de 1 heure). Le pipeline a produit \textbf{48 fenêtres horaires} (\textbf{1 761,40 kWh} cumulés) et détecté \textbf{65 alertes} dépassant le seuil de \texttt{2,0 kWh}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/phase3_streaming_windows.png}
+  \caption{Agrégats horaires par fenêtre issus du rejeu \textit{Spark Structured Streaming} (\texttt{2013-01-15}).}
+\end{figure}
+
+% =================================================
+% 6. APPLICATION DÉCISIONNELLE STREAMLIT (F08)
+% =================================================
+\section{Tableau de bord décisionnel interactif (F08 — Streamlit)}
+
+L'interface \codepath{app/streamlit_app.py} (Streamlit \texttt{1.69.0} + Plotly \texttt{7.3.0}) offre 7 onglets interactifs avec filtres globaux par période et par tarif. Les captures ci-dessous ont été réalisées en conditions réelles sur le serveur local \codepath{http://localhost:8501}.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{screenshots/01_streamlit_overview.png}
+    \caption{Onglet 1 : Vue globale (167,82 M mesures, 5 566 compteurs, 35,54 GWh).}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{screenshots/02_streamlit_tariffs_2013.png}
+    \caption{Onglet 3 : Impact comparatif des tarifs dynamiques 2013 (\texttt{ToU} vs \texttt{Std}).}
+  \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{screenshots/03_streamlit_mllib_forecast.png}
+    \caption{Onglet 5 : Benchmark des modèles Spark MLlib (\texttt{GBTRegressor} vs \texttt{RandomForest}).}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{screenshots/04_streamlit_graphframes.png}
+    \caption{Onglet 6 : Réseau interactif GraphFrames (240 compteurs, PageRank \& communautés).}
+  \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth]{screenshots/05_streamlit_streaming.png}
+  \caption{Onglet 7 : Suivi temps réel \textit{Spark Structured Streaming} (12 micro-lots, 48 fenêtres, 65 alertes).}
+\end{figure}
+
+% =================================================
+% 7. TESTS ET VALIDATION FINALE
+% =================================================
+\section{Validation automatisée et conclusion du projet}
+
+L'ensemble de la chaîne EnergyPulse (Phases 1, 2 et 3) est couvert par une suite automatisée \texttt{pytest} vérifiant :
+\begin{itemize}
+  \item l'ingestion et la qualité des données (8 tests dans \codepath{tests/test_data_ingestion.py}) ;
+  \item le traitement Parquet et Spark SQL (6 tests dans \codepath{tests/test_spark_processing.py}) ;
+  \item les transformations RDD et la persistance inter-sessions de \texttt{energypulse} (3 tests dans \codepath{tests/test_rdd_and_database.py}) ;
+  \item les analyses avancées, la détection d'anomalies Z-score/\texttt{KMeans}, la prévision chronologique, \texttt{GraphFrames}, \texttt{Structured Streaming} et la syntaxe Streamlit (4 tests dans \codepath{tests/test_phase3_analytics.py}).
+\end{itemize}
+
+EnergyPulse répond ainsi à l'intégralité des spécifications fonctionnelles \texttt{F01}--\texttt{F11} (à l'exception des attributs externes \texttt{Acorn} absents du jeu source, remplacés par une segmentation comportementale), en démontrant l'utilisation conjointe de \textbf{Spark RDD, DataFrames, Spark SQL, MLlib, GraphFrames, Structured Streaming} et \textbf{Streamlit}.
+
+\end{document}

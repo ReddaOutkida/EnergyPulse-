@@ -1,0 +1,249 @@
+{
+  "statistical_point_anomalies": {
+    "zscore_threshold": 4.0,
+    "min_kwh_filter": 1.5,
+    "total_flagged_events": 449752,
+    "affected_meters_count": 4250,
+    "max_z_score": 72.282,
+    "max_flagged_kwh": 10.761,
+    "top_10_alerts": [
+      {
+        "lcl_id": "MAC001349",
+        "tariff_type": "Std",
+        "measured_at": "2012-08-06T15:30:00",
+        "kwh_hh": 1.832,
+        "meter_mean_kwh": 0.02885,
+        "meter_stddev_kwh": 0.024946,
+        "z_score": 72.282,
+        "year": 2012,
+        "month": 8
+      },
+      {
+        "lcl_id": "MAC001349",
+        "tariff_type": "Std",
+        "measured_at": "2012-08-06T16:00:00",
+        "kwh_hh": 1.608,
+        "meter_mean_kwh": 0.02885,
+        "meter_stddev_kwh": 0.024946,
+        "z_score": 63.303,
+        "year": 2012,
+        "month": 8
+      },
+      {
+        "lcl_id": "MAC001785",
+        "tariff_type": "Std",
+        "measured_at": "2013-05-03T01:30:00",
+        "kwh_hh": 8.2849998,
+        "meter_mean_kwh": 0.155287,
+        "meter_stddev_kwh": 0.157911,
+        "z_score": 51.483,
+        "year": 2013,
+        "month": 5
+      },
+      {
+        "lcl_id": "MAC004199",
+        "tariff_type": "Std",
+        "measured_at": "2014-01-24T14:30:00",
+        "kwh_hh": 4.4180002,
+        "meter_mean_kwh": 0.080851,
+        "meter_stddev_kwh": 0.096284,
+        "z_score": 45.045,
+        "year": 2014,
+        "month": 1
+      },
+      {
+        "lcl_id": "MAC000233",
+        "tariff_type": "Std",
+        "measured_at": "2011-12-18T14:30:00",
+        "kwh_hh": 3.1370001,
+        "meter_mean_kwh": 0.057015,
+        "meter_stddev_kwh": 0.069768,
+        "z_score": 44.146,
+        "year": 2011,
+        "month": 12
+      },
+      {
+        "lcl_id": "MAC001976",
+        "tariff_type": "ToU",
+        "measured_at": "2014-02-11T22:30:00",
+        "kwh_hh": 2.7509999,
+        "meter_mean_kwh": 0.010717,
+        "meter_stddev_kwh": 0.064055,
+        "z_score": 42.78,
+        "year": 2014,
+        "month": 2
+      },
+      {
+        "lcl_id": "MAC000130",
+        "tariff_type": "Std",
+        "measured_at": "2011-12-22T20:30:00",
+        "kwh_hh": 2.9679999,
+        "meter_mean_kwh": 0.078252,
+        "meter_stddev_kwh": 0.06918,
+        "z_score": 41.771,
+        "year": 2011,
+        "month": 12
+      },
+      {
+        "lcl_id": "MAC002545",
+        "tariff_type": "Std",
+        "measured_at": "2012-09-06T07:30:00",
+        "kwh_hh": 1.614,
+        "meter_mean_kwh": 0.057946,
+        "meter_stddev_kwh": 0.038343,
+        "z_score": 40.582,
+        "year": 2012,
+        "month": 9
+      },
+      {
+        "lcl_id": "MAC002545",
+        "tariff_type": "Std",
+        "measured_at": "2012-09-06T07:00:00",
+        "kwh_hh": 1.6109999,
+        "meter_mean_kwh": 0.057946,
+        "meter_stddev_kwh": 0.038343,
+        "z_score": 40.504,
+        "year": 2012,
+        "month": 9
+      },
+      {
+        "lcl_id": "MAC001976",
+        "tariff_type": "ToU",
+        "measured_at": "2014-02-11T23:00:00",
+        "kwh_hh": 2.487,
+        "meter_mean_kwh": 0.010717,
+        "meter_stddev_kwh": 0.064055,
+        "z_score": 38.659,
+        "year": 2014,
+        "month": 2
+      }
+    ],
+    "alerts_csv_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\reports\\phase3\\anomaly_alerts_top500.csv",
+    "interpretation": "Signal statistique à examiner (Z-score >= 4.0 et kwh_hh >= 1.5) ; ne constitue pas automatiquement une panne ou une fraude."
+  },
+  "mllib_kmeans_clustering": {
+    "k": 4,
+    "clustered_meter_count": 5559,
+    "silhouette_score": 0.2547,
+    "p95_centroid_distance_threshold": 7.0206,
+    "profile_outlier_count": 279,
+    "cluster_summary": [
+      {
+        "cluster_id": 0,
+        "meter_count": 1844,
+        "tou_meters": 390,
+        "avg_mean_kwh": 0.2113,
+        "avg_cv": 1.121,
+        "avg_centroid_distance": 3.6832
+      },
+      {
+        "cluster_id": 1,
+        "meter_count": 1916,
+        "tou_meters": 412,
+        "avg_mean_kwh": 0.2016,
+        "avg_cv": 1.1461,
+        "avg_centroid_distance": 3.3332
+      },
+      {
+        "cluster_id": 2,
+        "meter_count": 1741,
+        "tou_meters": 318,
+        "avg_mean_kwh": 0.2205,
+        "avg_cv": 0.9519,
+        "avg_centroid_distance": 3.2045
+      },
+      {
+        "cluster_id": 3,
+        "meter_count": 58,
+        "tou_meters": 2,
+        "avg_mean_kwh": 0.4145,
+        "avg_cv": 1.8162,
+        "avg_centroid_distance": 7.5352
+      }
+    ],
+    "top_profile_outliers": [
+      {
+        "lcl_id": "MAC000037",
+        "tariff_type": "Std",
+        "cluster_id": 0,
+        "mean_kwh": 0.001673,
+        "cv_variability": 19.5822,
+        "centroid_distance": 33.7517
+      },
+      {
+        "lcl_id": "MAC003465",
+        "tariff_type": "Std",
+        "cluster_id": 2,
+        "mean_kwh": 0.078623,
+        "cv_variability": 2.3122,
+        "centroid_distance": 27.337
+      },
+      {
+        "lcl_id": "MAC000991",
+        "tariff_type": "ToU",
+        "cluster_id": 0,
+        "mean_kwh": 0.102007,
+        "cv_variability": 2.2642,
+        "centroid_distance": 24.2628
+      },
+      {
+        "lcl_id": "MAC005130",
+        "tariff_type": "Std",
+        "cluster_id": 1,
+        "mean_kwh": 0.117143,
+        "cv_variability": 2.1668,
+        "centroid_distance": 20.1797
+      },
+      {
+        "lcl_id": "MAC001286",
+        "tariff_type": "Std",
+        "cluster_id": 0,
+        "mean_kwh": 0.256452,
+        "cv_variability": 2.1214,
+        "centroid_distance": 20.0468
+      },
+      {
+        "lcl_id": "MAC001245",
+        "tariff_type": "ToU",
+        "cluster_id": 1,
+        "mean_kwh": 0.217172,
+        "cv_variability": 2.1277,
+        "centroid_distance": 18.9554
+      },
+      {
+        "lcl_id": "MAC000635",
+        "tariff_type": "ToU",
+        "cluster_id": 2,
+        "mean_kwh": 0.19065,
+        "cv_variability": 1.6365,
+        "centroid_distance": 16.8912
+      },
+      {
+        "lcl_id": "MAC003742",
+        "tariff_type": "Std",
+        "cluster_id": 0,
+        "mean_kwh": 0.103239,
+        "cv_variability": 1.8117,
+        "centroid_distance": 16.7858
+      },
+      {
+        "lcl_id": "MAC000025",
+        "tariff_type": "Std",
+        "cluster_id": 0,
+        "mean_kwh": 0.099371,
+        "cv_variability": 2.2849,
+        "centroid_distance": 16.4794
+      },
+      {
+        "lcl_id": "MAC005485",
+        "tariff_type": "Std",
+        "cluster_id": 2,
+        "mean_kwh": 0.143998,
+        "cv_variability": 2.067,
+        "centroid_distance": 16.3733
+      }
+    ],
+    "model_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed\\phase3\\models\\kmeans_meter_profiles",
+    "clusters_parquet_path": "C:\\Users\\user\\Desktop\\EnergyPulse\\data\\processed\\phase3\\meter_clusters_mllib.parquet"
+  }
+}
